@@ -1,0 +1,14 @@
+.git
+.env
+docker.env
+vendor
+node_modules
+storage
+bootstrap/cache
+*.zip
+*.md
+*.bat
+uji
+build
+tests
+database/*.sqlite

@@ -1,0 +1,56 @@
+# Data Teknis Service Delivery - Docker Compose
+# Pakai:  1) salin docker.env.example menjadi docker.env lalu isi   2) docker compose up -d --build
+name: dtsd
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    env_file: docker.env
+    command: >
+      --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+      --innodb-buffer-pool-size=512M --max-connections=100
+      --skip-name-resolve --performance-schema=OFF
+      --default-time-zone=+07:00
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    # Port database tidak dibuka ke luar (hanya terhubung dari container aplikasi).
+
+  app:
+    build:
+      context: .
+      target: app
+    image: dtsd-app
+    restart: unless-stopped
+    env_file: docker.env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - app_storage:/var/www/html/storage   # foto asset, laporan PM, lampiran WI, survei
+
+  web:
+    build:
+      context: .
+      target: web
+    image: dtsd-web
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "8080:80"   # ubah angka kiri untuk mengganti port; di server pakai 80 atau di belakang proxy HTTPS
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/up >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  db_data:
+  app_storage:

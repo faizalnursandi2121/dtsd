@@ -1,0 +1,451 @@
+{
+ "info": {
+  "0.1": "Work Instruction (WI) ini disusun sebagai panduan kerja standar bagi Site Engineer dalam melaksanakan pemeriksaan, pemeliharaan, dan monitoring terhadap perangkat keamanan lokasi, kelistrikan, jaringan, CCTV, dan access point, agar seluruh perangkat beroperasi dengan baik, andal, dan sesuai standar operasional yang ditetapkan.",
+  "0.2": "WI ini berlaku untuk seluruh aktivitas Preventive Maintenance (PM) dan monitoring rutin yang dilakukan oleh Site Engineer pada lokasi shelter/PoP/site, mencakup 10 area pemeriksaan: (1) Keamanan & Lingkungan, (2) Kelistrikan, (3) Perangkat Jaringan & Radio, (4) Perangkat CCTV, (5) NVR/DVR, (6) Sistem CCTV, (7) Access Point Indoor & Outdoor, (8) Sistem Access Point, (9) Housekeeping, dan (10) Standby Monitoring Jaringan.",
+  "0.3": "Site Engineer bertanggung jawab melaksanakan seluruh langkah kerja pada WI ini sesuai jadwal PM, mengisi Checklist Work Instruction secara lengkap dan jujur, mendokumentasikan hasil pemeriksaan (foto sebelum dan sesudah), serta melaporkan dan mengeskalasi setiap temuan gangguan sesuai prosedur yang berlaku kepada atasan/NOC terkait.",
+  "0.4": "Multitester/AVO meter, tang ampere, obeng set, tester kabel UTP/optik (OPM/VFL bila tersedia), laptop/HP untuk akses monitoring, kamera untuk dokumentasi, APD standar (sarung tangan, sepatu safety), serta formulir Checklist Work Instruction ini.",
+  "0.5": "PM = Preventive Maintenance; PoP = Point of Presence; APAR = Alat Pemadam Api Ringan; UPS = Uninterruptible Power Supply; ATS = Automatic Transfer Switch; NVR/DVR = Network/Digital Video Recorder; AP = Access Point; NTP = Network Time Protocol; NOC = Network Operation Center; NG = Not Good/tidak sesuai standar."
+ },
+ "sections": [
+  {
+   "name": "KEAMANAN & LINGKUNGAN",
+   "items": [
+    {
+     "title": "Gembok Utama",
+     "parameter": "Gembok pagar dan pintu shelter berfungsi baik, tidak seret",
+     "description": "Periksa dan pastikan gembok pagar dan pintu shelter berfungsi baik, tidak seret. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 1.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Keamanan Rak / Box",
+     "parameter": "Pintu rak/box tertutup rapat dan terkunci",
+     "description": "Periksa dan pastikan pintu rak/box tertutup rapat dan terkunci. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 1.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Weatherproofing",
+     "parameter": "Sealtape/solatip anti-air pada konektor luar ruangan masih tebal & rapat",
+     "description": "Periksa dan pastikan sealtape/solatip anti-air pada konektor luar ruangan masih tebal & rapat. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 1.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Pengendali Hama",
+     "parameter": "Tersedia pengendali hama di area box panel/Rack PoP. Memastikan tidak ada sarang hewan di dalam rak/panel",
+     "description": "Periksa dan pastikan tersedia pengendali hama di area box panel/Rack PoP. Memastikan tidak ada sarang hewan di dalam rak/panel. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 1.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Surveillance",
+     "parameter": "Terdapat perangkat surveillance di area PoP yang memantau area Rack atau area akses PoP",
+     "description": "Periksa dan pastikan terdapat perangkat surveillance di area PoP yang memantau area Rack atau area akses PoP. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 1.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Kebocoran Air",
+     "parameter": "Tidak ada rembesan air hujan masuk ke dalam panel atau rak perangkat",
+     "description": "Periksa dan pastikan tidak ada rembesan air hujan masuk ke dalam panel atau rak perangkat. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 1.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Fasilitas APAR",
+     "parameter": "Tekanan pada indikator APAR berada di zona hijau",
+     "description": "Periksa dan pastikan tekanan pada indikator APAR berada di zona hijau. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 1.7); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  },
+  {
+   "name": "KELISTRIKAN",
+   "items": [
+    {
+     "title": "Tegangan PLN",
+     "parameter": "Input stabil di kisaran 220V (tuliskan hasil ukur pada kolom keterangan)",
+     "description": "Periksa dan pastikan input stabil di kisaran 220V (tuliskan hasil ukur pada kolom keterangan). Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 2.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Panel & MCB",
+     "parameter": "Tidak ada suara berdesis, tidak panas berlebih, koneksi kabel kencang, dan lampu indikator perangkat normal",
+     "description": "Periksa dan pastikan tidak ada suara berdesis, tidak panas berlebih, koneksi kabel kencang, dan lampu indikator perangkat normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 2.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Surge Arrester",
+     "parameter": "Indikator warna dalam kondisi normal (belum merah/rusak)",
+     "description": "Periksa dan pastikan indikator warna dalam kondisi normal (belum merah/rusak). Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 2.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "UPS (Uninterruptible Power Supply)",
+     "parameter": "Indikator normal (tidak ada warning/fault), kipas berputar",
+     "description": "Periksa dan pastikan indikator normal (tidak ada warning/fault), kipas berputar. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 2.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Baterai / Aki UPS",
+     "parameter": "Tidak mengembung, tidak bocor, tegangan stabil",
+     "description": "Periksa dan pastikan tidak mengembung, tidak bocor, tegangan stabil. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 2.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Kabel Power",
+     "parameter": "Isolasi kabel utuh, tidak rapuh, tersusun rapi",
+     "description": "Periksa dan pastikan isolasi kabel utuh, tidak rapuh, tersusun rapi. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 2.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "ATS (Automatic Transfer Switch)",
+     "parameter": "Relay dan kontaktor berfungsi otomatis saat simulasi PLN mati",
+     "description": "Periksa dan pastikan relay dan kontaktor berfungsi otomatis saat simulasi PLN mati. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 2.7); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  },
+  {
+   "name": "PERANGKAT JARINGAN & RADIO (FISIK)",
+   "items": [
+    {
+     "title": "Suhu Perangkat",
+     "parameter": "Router, switch, modem, ONT, dan OLT tidak mengalami overheat",
+     "description": "Periksa dan pastikan router, switch, modem, ONT, dan OLT tidak mengalami overheat. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 3.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Fisik Radio & Antena",
+     "parameter": "Mounting kencang, kemiringan (pointing) tidak bergeser, dan clear obstacles",
+     "description": "Periksa dan pastikan mounting kencang, kemiringan (pointing) tidak bergeser, dan clear obstacles. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 3.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Kabel UTP/FTP Outdoor",
+     "parameter": "Kulit luar kabel tidak getas/terkelupas akibat panas matahari",
+     "description": "Periksa dan pastikan kulit luar kabel tidak getas/terkelupas akibat panas matahari. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 3.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Konektor RJ45 & Port",
+     "parameter": "Bebas karat/korosi, pengunci klik masih utuh, indikator LED menyala",
+     "description": "Periksa dan pastikan bebas karat/korosi, pengunci klik masih utuh, indikator LED menyala. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 3.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Modul SFP & Patchcord",
+     "parameter": "Patchcord optik tidak tertekuk tajam (bending), redaman normal",
+     "description": "Periksa dan pastikan patchcord optik tidak tertekuk tajam (bending), redaman normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 3.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Sistem Pendingin Rak",
+     "parameter": "Kipas/fan rack berputar normal, ventilasi bersih dan bebas tumpukan debu",
+     "description": "Periksa dan pastikan kipas/fan rack berputar normal, ventilasi bersih dan bebas tumpukan debu. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 3.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  },
+  {
+   "name": "PERANGKAT CCTV (FISIK)",
+   "items": [
+    {
+     "title": "Kondisi Kamera CCTV",
+     "parameter": "Housing kamera bersih, tidak retak, tidak berembun, dan posisi kamera tidak berubah",
+     "description": "Periksa dan pastikan housing kamera bersih, tidak retak, tidak berembun, dan posisi kamera tidak berubah. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 4.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Bracket & Mounting",
+     "parameter": "Bracket terpasang kuat, baut tidak kendur, arah kamera sesuai area monitoring",
+     "description": "Periksa dan pastikan bracket terpasang kuat, baut tidak kendur, arah kamera sesuai area monitoring. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 4.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Lensa Kamera",
+     "parameter": "Lensa bersih dari debu, kotoran, air, atau sarang serangga yang mengganggu kualitas gambar",
+     "description": "Periksa dan pastikan lensa bersih dari debu, kotoran, air, atau sarang serangga yang mengganggu kualitas gambar. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 4.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Kabel UTP/Coaxial & Power",
+     "parameter": "Kabel tidak putus, tidak terkelupas, tidak tergigit hewan, serta jalur kabel rapi",
+     "description": "Periksa dan pastikan kabel tidak putus, tidak terkelupas, tidak tergigit hewan, serta jalur kabel rapi. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 4.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Konektor RJ45/BNC/DC",
+     "parameter": "Konektor tidak berkarat, tidak longgar, dan koneksi stabil",
+     "description": "Periksa dan pastikan konektor tidak berkarat, tidak longgar, dan koneksi stabil. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 4.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Power Supply / Adaptor / PoE",
+     "parameter": "Tegangan normal, indikator menyala normal, tidak terdapat panas berlebih",
+     "description": "Periksa dan pastikan tegangan normal, indikator menyala normal, tidak terdapat panas berlebih. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 4.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Box CCTV / Junction Box",
+     "parameter": "Box tertutup rapat, tidak bocor, tidak terdapat air, debu, atau serangga di dalamnya",
+     "description": "Periksa dan pastikan box tertutup rapat, tidak bocor, tidak terdapat air, debu, atau serangga di dalamnya. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 4.7); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Grounding",
+     "parameter": "Grounding terpasang dengan baik dan tidak terdapat kabel grounding yang putus",
+     "description": "Periksa dan pastikan grounding terpasang dengan baik dan tidak terdapat kabel grounding yang putus. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 4.8); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  },
+  {
+   "name": "NVR/DVR (FISIK)",
+   "items": [
+    {
+     "title": "Kondisi NVR/DVR",
+     "parameter": "Tidak terdapat kerusakan fisik, indikator LED normal",
+     "description": "Periksa dan pastikan tidak terdapat kerusakan fisik, indikator LED normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 5.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Hard Disk",
+     "parameter": "HDD terdeteksi, status normal, tidak terdapat bad sector atau warning",
+     "description": "Periksa dan pastikan hDD terdeteksi, status normal, tidak terdapat bad sector atau warning. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 5.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Kapasitas Penyimpanan",
+     "parameter": "Kapasitas penyimpanan mencukupi dan sesuai retensi yang ditentukan",
+     "description": "Periksa dan pastikan kapasitas penyimpanan mencukupi dan sesuai retensi yang ditentukan. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 5.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Suhu Perangkat",
+     "parameter": "NVR/DVR tidak mengalami overheat",
+     "description": "Periksa dan pastikan nVR/DVR tidak mengalami overheat. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 5.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Kipas Pendingin",
+     "parameter": "Fan berputar normal dan bebas debu",
+     "description": "Periksa dan pastikan fan berputar normal dan bebas debu. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 5.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Port LAN & HDMI/VGA",
+     "parameter": "Port berfungsi normal dan tidak longgar",
+     "description": "Periksa dan pastikan port berfungsi normal dan tidak longgar. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 5.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Sinkronisasi Waktu",
+     "parameter": "Tanggal dan waktu perangkat sesuai dengan waktu aktual/NTP",
+     "description": "Periksa dan pastikan tanggal dan waktu perangkat sesuai dengan waktu aktual/NTP. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 5.7); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Firmware",
+     "parameter": "Firmware menggunakan versi yang direkomendasikan",
+     "description": "Periksa dan pastikan firmware menggunakan versi yang direkomendasikan. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 5.8); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  },
+  {
+   "name": "SISTEM CCTV",
+   "items": [
+    {
+     "title": "Status Kamera",
+     "parameter": "Seluruh kamera dalam kondisi online dan dapat diakses",
+     "description": "Periksa dan pastikan seluruh kamera dalam kondisi online dan dapat diakses. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 6.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Kualitas Gambar",
+     "parameter": "Gambar jernih, fokus normal, warna sesuai, tidak blur atau noise berlebihan",
+     "description": "Periksa dan pastikan gambar jernih, fokus normal, warna sesuai, tidak blur atau noise berlebihan. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 6.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Infrared (IR) / Night Vision",
+     "parameter": "IR aktif saat kondisi gelap dan pencahayaan malam normal (kondisional)",
+     "description": "Periksa dan pastikan iR aktif saat kondisi gelap dan pencahayaan malam normal (kondisional). Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 6.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Live View",
+     "parameter": "Tampilan live streaming berjalan lancar tanpa delay berlebihan",
+     "description": "Periksa dan pastikan tampilan live streaming berjalan lancar tanpa delay berlebihan. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 6.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Recording",
+     "parameter": "Perekaman berjalan normal sesuai jadwal (continuous/schedule/motion)",
+     "description": "Periksa dan pastikan perekaman berjalan normal sesuai jadwal (continuous/schedule/motion). Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 6.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Playback",
+     "parameter": "Hasil rekaman dapat diputar kembali tanpa error",
+     "description": "Periksa dan pastikan hasil rekaman dapat diputar kembali tanpa error. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 6.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Jaringan CCTV",
+     "parameter": "IP address tidak konflik, bandwidth tercukupi, dan latensi normal",
+     "description": "Periksa dan pastikan iP address tidak konflik, bandwidth tercukupi, dan latensi normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 6.7); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  },
+  {
+   "name": "ACCESS POINT INDOOR & OUTDOOR (FISIK)",
+   "items": [
+    {
+     "title": "Kondisi Access Point",
+     "parameter": "Bersih, utuh, tidak retak",
+     "description": "Periksa dan pastikan bersih, utuh, tidak retak. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 7.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Mounting AP",
+     "parameter": "Terpasang kuat, tidak bergeser",
+     "description": "Periksa dan pastikan terpasang kuat, tidak bergeser. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 7.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Kabel UTP Outdoor/Indoor",
+     "parameter": "Kabel utuh, rapi, tidak terkelupas",
+     "description": "Periksa dan pastikan kabel utuh, rapi, tidak terkelupas. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 7.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Konektor RJ45",
+     "parameter": "Terkunci kuat, tidak berkarat",
+     "description": "Periksa dan pastikan terkunci kuat, tidak berkarat. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 7.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "PoE Injector/Switch",
+     "parameter": "Berfungsi normal dan stabil",
+     "description": "Periksa dan pastikan berfungsi normal dan stabil. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 7.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Weatherproof (Outdoor)",
+     "parameter": "Seal pelindung utuh, tidak bocor",
+     "description": "Periksa dan pastikan seal pelindung utuh, tidak bocor. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 7.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Grounding (Outdoor)",
+     "parameter": "Grounding terpasang dengan baik",
+     "description": "Periksa dan pastikan grounding terpasang dengan baik. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 7.7); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  },
+  {
+   "name": "SISTEM ACCESS POINT",
+   "items": [
+    {
+     "title": "Status Access Point",
+     "parameter": "Online dan terhubung ke controller",
+     "description": "Periksa dan pastikan online dan terhubung ke controller. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 8.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "SSID",
+     "parameter": "Seluruh SSID aktif dan dapat diakses",
+     "description": "Periksa dan pastikan seluruh SSID aktif dan dapat diakses. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 8.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Koneksi Client",
+     "parameter": "Client terhubung dengan normal (speedtest)",
+     "description": "Periksa dan pastikan client terhubung dengan normal (speedtest). Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 8.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "DHCP",
+     "parameter": "Client memperoleh IP address",
+     "description": "Periksa dan pastikan client memperoleh IP address. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 8.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Ping Test",
+     "parameter": "Latensi normal tanpa packet loss",
+     "description": "Periksa dan pastikan latensi normal tanpa packet loss. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 8.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "RSSI / SNR",
+     "parameter": "Nilai sinyal dalam batas normal",
+     "description": "Periksa dan pastikan nilai sinyal dalam batas normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 8.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "CPU & Memory",
+     "parameter": "Penggunaan resource normal",
+     "description": "Periksa dan pastikan penggunaan resource normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 8.7); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Firmware",
+     "parameter": "Menggunakan versi rekomendasi",
+     "description": "Periksa dan pastikan menggunakan versi rekomendasi. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 8.8); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  },
+  {
+   "name": "HOUSEKEEPING",
+   "items": [
+    {
+     "title": "Pembersihan Perangkat",
+     "parameter": "Perangkat bersih dari debu dan kotoran",
+     "description": "Periksa dan pastikan perangkat bersih dari debu dan kotoran. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 9.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Penataan Kabel",
+     "parameter": "Kabel rapi, aman, dan tidak terjepit",
+     "description": "Periksa dan pastikan kabel rapi, aman, dan tidak terjepit. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 9.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Label Perangkat",
+     "parameter": "Label aset masih terpasang dan terbaca",
+     "description": "Periksa dan pastikan label aset masih terpasang dan terbaca. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 9.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Area Instalasi",
+     "parameter": "Area sekitar perangkat bersih dan aman",
+     "description": "Periksa dan pastikan area sekitar perangkat bersih dan aman. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 9.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Dokumentasi",
+     "parameter": "Foto sebelum dan sesudah PM",
+     "description": "Periksa dan pastikan foto sebelum dan sesudah PM. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 9.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Laporan PM",
+     "parameter": "Checklist dan hasil pemeriksaan diisi lengkap",
+     "description": "Periksa dan pastikan checklist dan hasil pemeriksaan diisi lengkap. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 9.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  },
+  {
+   "name": "STANDBY MONITORING JARINGAN",
+   "items": [
+    {
+     "title": "Monitoring Perangkat",
+     "parameter": "Seluruh perangkat berstatus online",
+     "description": "Periksa dan pastikan seluruh perangkat berstatus online. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.1); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring Link",
+     "parameter": "Link WAN/LAN normal dan stabil",
+     "description": "Periksa dan pastikan link WAN/LAN normal dan stabil. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.2); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring Bandwidth",
+     "parameter": "Penggunaan bandwidth dalam batas normal dan sesuai layanan",
+     "description": "Periksa dan pastikan penggunaan bandwidth dalam batas normal dan sesuai layanan. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.3); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring CPU & Memory",
+     "parameter": "Resource perangkat normal",
+     "description": "Periksa dan pastikan resource perangkat normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.4); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring Ping",
+     "parameter": "Latensi normal tanpa packet loss",
+     "description": "Periksa dan pastikan latensi normal tanpa packet loss. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.5); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring Log",
+     "parameter": "Tidak terdapat log error berulang",
+     "description": "Periksa dan pastikan tidak terdapat log error berulang. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.6); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring CCTV",
+     "parameter": "Seluruh kamera dapat diakses",
+     "description": "Periksa dan pastikan seluruh kamera dapat diakses. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.7); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring Access Point",
+     "parameter": "Seluruh AP online dan terkoneksi",
+     "description": "Periksa dan pastikan seluruh AP online dan terkoneksi. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.8); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring Switch",
+     "parameter": "Seluruh port berfungsi normal",
+     "description": "Periksa dan pastikan seluruh port berfungsi normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.9); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring Internet",
+     "parameter": "Koneksi internet berjalan normal",
+     "description": "Periksa dan pastikan koneksi internet berjalan normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.10); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Monitoring Backup Link",
+     "parameter": "Link backup dalam kondisi standby/normal",
+     "description": "Periksa dan pastikan link backup dalam kondisi standby/normal. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.11); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Eskalasi Gangguan",
+     "parameter": "Gangguan dilaporkan sesuai prosedur",
+     "description": "Periksa dan pastikan gangguan dilaporkan sesuai prosedur. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.12); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Dokumentasi",
+     "parameter": "Seluruh aktivitas monitoring dicatat",
+     "description": "Periksa dan pastikan seluruh aktivitas monitoring dicatat. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.13); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    },
+    {
+     "title": "Laporan Monitoring",
+     "parameter": "Laporan monitoring dibuat lengkap",
+     "description": "Periksa dan pastikan laporan monitoring dibuat lengkap. Catat hasil pemeriksaan pada Checklist Work Instruction Bagian B (No. 10.14); jika ditemukan kondisi tidak sesuai, laporkan/eskalasikan sesuai prosedur."
+    }
+   ]
+  }
+ ]
+}
