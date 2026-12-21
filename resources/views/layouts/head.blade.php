@@ -12,7 +12,7 @@ window.addEventListener('load', function () {
         var d = document.createElement('div');
         d.setAttribute('role', 'alert');
         d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:99;max-width:520px;margin:auto;padding:14px 16px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font:14px/1.5 Inter,system-ui,sans-serif';
-        d.innerHTML = '<b>File public/js/alpine.min.js belum ada.</b><br>Tombol dan jendela belum berfungsi. Jalankan <b>unduh-aset-offline.bat</b> satu kali (butuh internet), lalu muat ulang halaman.';
+        d.textContent = 'Sebagian fitur tidak dapat dimuat. Muat ulang halaman atau hubungi administrator.';
         document.body.appendChild(d);
     }, 400);
 });
