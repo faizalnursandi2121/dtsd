@@ -15,7 +15,7 @@
             <div><dt class="text-slate-500">Peran</dt><dd class="font-medium">{{ $user->roleLabel() }}</dd></div>
             <div><dt class="text-slate-500">Wilayah</dt><dd class="font-medium">{{ $user->region?->name ?? 'Semua wilayah' }}</dd></div>
         </dl>
-        <button :disabled="loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60">Simpan profil</button>
+        <button :disabled="loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i>Simpan profil</button>
     </form>
 
     <form method="POST" action="{{ route('profile.password') }}" class="space-y-4 bento-card p-5 " x-data="{ loading: false }" @submit="loading = true">
@@ -28,7 +28,7 @@
             <p class="mt-1 text-xs text-slate-500">Minimal 8 karakter, mengandung huruf dan angka.</p></div>
         <div><label class="mb-1 block text-sm font-medium" for="password_confirmation">Ulangi password baru</label>
             <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password" class="{{ $in }}"></div>
-        <button :disabled="loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60">Ganti password</button>
+        <button :disabled="loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="key-round" class="ui-action-icon" aria-hidden="true"></i>Ganti password</button>
     </form>
 </div>
 @endsection

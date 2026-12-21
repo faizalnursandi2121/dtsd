@@ -43,7 +43,7 @@
                     <div><label class="{{ $lab }}">Jabatan</label><input :name="'contacts[' + i + '][position]'" x-model="k.position" maxlength="120" class="{{ $in }}"></div>
                     <div><label class="{{ $lab }}">Telepon</label><input :name="'contacts[' + i + '][phone]'" x-model="k.phone" maxlength="50" class="{{ $in }}"></div>
                     <div><label class="{{ $lab }}">Email</label><input type="email" :name="'contacts[' + i + '][email]'" x-model="k.email" maxlength="150" class="{{ $in }}"></div>
-                    <div class="flex items-end"><button type="button" @click="contacts.splice(i, 1)" class="rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50">Hapus</button></div>
+                    <div class="flex items-end"><button type="button" @click="contacts.splice(i, 1)" class="rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i>Hapus</button></div>
                 </div>
             </template>
         </div>
@@ -60,7 +60,7 @@
                             <select :name="'services[' + i + '][type_id]'" x-model="s.type_id" required class="{{ $in }}"><option value="">Pilih jenis...</option>
                                 <template x-for="tp in types" :key="tp.id"><option :value="String(tp.id)" :selected="String(tp.id) === String(s.type_id)" x-text="tp.name"></option></template></select></div>
                         <div class="sm:col-span-2"><label class="{{ $lab }}">Nama / keterangan layanan</label><input :name="'services[' + i + '][name]'" x-model="s.name" maxlength="150" class="{{ $in }}" placeholder="Contoh: Internet Kantor Pusat"></div>
-                        <div class="flex items-end"><button type="button" @click="services.splice(i, 1)" class="rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50">Hapus layanan</button></div>
+                        <div class="flex items-end"><button type="button" @click="services.splice(i, 1)" class="rounded-lg border border-red-200 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-50"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i>Hapus layanan</button></div>
                     </div>
                     <p x-show="s.type_id && fieldsOf(s.type_id).length === 0" x-cloak class="mt-2 text-xs text-slate-500">Jenis ini belum punya kolom isian.</p>
                     <div class="mt-2 grid gap-2 sm:grid-cols-3">
@@ -76,8 +76,8 @@
             </template>
         </div>
 
-        <div class="flex justify-end gap-2"><a href="{{ route('master.pelanggan.index') }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</a>
-            <button :disabled="loading" class="rounded-lg bg-navy-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60">Simpan</button></div>
+        <div class="flex justify-end gap-2"><a href="{{ route('master.pelanggan.index') }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</a>
+            <button :disabled="loading" class="rounded-lg bg-navy-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i>Simpan</button></div>
     </form>
 </div>
 @endsection

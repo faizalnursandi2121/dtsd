@@ -14,8 +14,8 @@
         <label class="flex cursor-pointer items-center gap-2 font-medium text-slate-700"><input type="checkbox" class="rounded border-slate-300" :checked="pilih.length === semua.length && semua.length > 0" @change="pilih = $event.target.checked ? [...semua] : []"> Pilih semua template</label>
         <span class="text-slate-500" x-text="pilih.length + ' template dipilih'"></span>
         <span class="ml-auto flex gap-2">
-            <button type="submit" formaction="{{ route('checklists.blank.multi.pdf') }}" :disabled="pilih.length === 0" class="rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900 disabled:cursor-not-allowed disabled:opacity-40">Unduh form kosong (PDF)</button>
-            <button type="submit" formaction="{{ route('checklists.blank.multi.print') }}" formtarget="_blank" :disabled="pilih.length === 0" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">Cetak form kosong</button>
+            <button type="submit" formaction="{{ route('checklists.blank.multi.pdf') }}" :disabled="pilih.length === 0" class="rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900 disabled:cursor-not-allowed disabled:opacity-40"><i data-lucide="download" class="ui-action-icon" aria-hidden="true"></i>Unduh form kosong (PDF)</button>
+            <button type="submit" formaction="{{ route('checklists.blank.multi.print') }}" formtarget="_blank" :disabled="pilih.length === 0" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"><i data-lucide="printer" class="ui-action-icon" aria-hidden="true"></i>Cetak form kosong</button>
         </span>
     </div>
     <div class="grid gap-3 lg:grid-cols-2">
@@ -30,9 +30,9 @@
                 </div>
                 <div class="mt-3">
                     <div class="flex flex-wrap gap-2">
-                        <a href="{{ route('checklists.create', $wi) }}" class="rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900">Ubah jadi Form Checklist</a>
-                        <a href="{{ route('checklists.blank.pdf', $wi) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Unduh PDF</a>
-                        <a href="{{ route('checklists.blank.print', $wi) }}" target="_blank" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Cetak</a>
+                        <a href="{{ route('checklists.create', $wi) }}" class="rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900"><i data-lucide="clipboard-check" class="ui-action-icon" aria-hidden="true"></i>Ubah jadi Form Checklist</a>
+                        <a href="{{ route('checklists.blank.pdf', $wi) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="download" class="ui-action-icon" aria-hidden="true"></i>Unduh PDF</a>
+                        <a href="{{ route('checklists.blank.print', $wi) }}" target="_blank" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="printer" class="ui-action-icon" aria-hidden="true"></i>Cetak</a>
                     </div>
                 </div>
             </div>

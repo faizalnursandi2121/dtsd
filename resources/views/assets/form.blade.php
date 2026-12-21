@@ -108,8 +108,8 @@
         @endif
 
         <div class="flex justify-end gap-2 border-t border-slate-100 pt-4">
-            <a href="{{ route('assets.index', ['category' => $category->id]) }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</a>
-            <button :disabled="loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60" x-text="loading ? 'Menyimpan...' : 'Simpan'"></button>
+            <a href="{{ route('assets.index', ['category' => $category->id]) }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</a>
+            <button :disabled="loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i><span x-text="loading ? 'Menyimpan...' : 'Simpan'"></span></button>
         </div>
     </form>
 </div>

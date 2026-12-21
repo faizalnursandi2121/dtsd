@@ -39,8 +39,8 @@
         <select name="sub_category_id" class="{{ $sel }}"><option value="">Semua sub kategori</option>@foreach ($subs as $s)<option value="{{ $s->id }}" @selected($f['sub_category_id'] == $s->id)>{{ ! $f['category_id'] ? $s->category->name.' · ' : '' }}{{ $s->name }}</option>@endforeach</select>
     </div>
     <div class="mt-2 flex flex-wrap items-center gap-2">
-        <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Terapkan</button>
-        @if ($filtered)<a href="{{ route('dashboard') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif
+        <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>
+        @if ($filtered)<a href="{{ route('dashboard') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif
         <span class="text-xs text-slate-500">Daftar lokasi dan sub kategori menyesuaikan wilayah dan kategori setelah Terapkan.</span>
     </div>
 </form>

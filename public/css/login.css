@@ -283,6 +283,14 @@
             transition: all 0.2s ease;
         }
 
+        .form-help {
+            display: block;
+            margin-top: 0.45rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+
         .form-control::placeholder {
             color: #94a3b8;
         }

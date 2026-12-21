@@ -22,8 +22,8 @@
         <label class="flex items-center gap-2 text-sm text-slate-600">Sampai <input type="date" name="to" value="{{ request('to') }}" class="{{ $sel }} flex-1"></label>
     </div>
     <div class="mt-2 flex flex-wrap items-center gap-2">
-        <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Terapkan</button>
-        @if ($filtered)<a href="{{ route('logs.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif
+        <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>
+        @if ($filtered)<a href="{{ route('logs.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif
         @unless ($isSA)<span class="text-xs text-slate-500">Hanya aktivitas di wilayah Anda.</span>@endunless
         <span class="ml-auto">@include('partials.export-menu', ['route' => 'logs.export'])</span>
     </div>

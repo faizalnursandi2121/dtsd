@@ -4,7 +4,7 @@
 <div x-data="{ pilih: @json($init), semua: @json(array_map('strval', array_column($named, 'number'))) }">
     <div class="mb-2 flex items-center justify-between">
         <span class="text-sm font-medium">Paket pemeriksaan <span class="font-normal text-slate-500">(pilih sesuai jenis pekerjaan)</span></span>
-        <span class="flex gap-3 text-xs"><button type="button" @click="pilih = [...semua]" class="font-medium text-navy-600 hover:underline">Pilih semua</button><button type="button" @click="pilih = []" class="font-medium text-slate-500 hover:underline">Kosongkan</button></span>
+        <span class="flex gap-3 text-xs"><button type="button" @click="pilih = [...semua]" class="font-medium text-navy-600 hover:underline"><i data-lucide="circle-check" class="ui-action-icon" aria-hidden="true"></i>Pilih semua</button><button type="button" @click="pilih = []" class="font-medium text-slate-500 hover:underline"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Kosongkan</button></span>
     </div>
     <div class="grid gap-2 sm:grid-cols-2">
         @foreach ($named as $g)

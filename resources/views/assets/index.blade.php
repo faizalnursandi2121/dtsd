@@ -49,8 +49,8 @@
             @if ($us)<select name="status" class="{{ $sel }}"><option value="">Semua status</option>@foreach ($stBadge as $k => $cls)<option value="{{ $k }}" @selected(($f['status'] ?? null) === $k)>{{ $k }}</option>@endforeach</select>@endif
         </div>
         <div class="mt-2 flex flex-wrap items-center gap-2">
-            <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Terapkan</button>
-            @if ($filtered)<a href="{{ route('assets.index', ['category' => $category->id]) }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif
+            <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>
+            @if ($filtered)<a href="{{ route('assets.index', ['category' => $category->id]) }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif
             @unless ($isSA)<span class="text-xs text-slate-500">Data dibatasi pada asset yang Anda kelola di wilayah Anda.</span>@endunless
         </div>
     </form>
@@ -158,8 +158,8 @@
                                 </div>
                                 <div class="flex gap-1">
                                     <a x-show="r.foto" :href="r.foto" class="inline-flex items-center gap-1 rounded-lg border border-navy-200 bg-navy-50 px-3 py-1.5 text-xs font-semibold text-navy-800 hover:bg-navy-100"><i data-lucide="camera" class="h-3.5 w-3.5"></i> Foto <span x-text="'(' + r.jumlah_foto + ')'"></span></a>
-                                    <a :href="r.edit" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Edit</a>
-                                    <button type="button" @click="detail.open = false; ask((r.serial ? 'SN ' + r.serial : r.lokasi), r.hapus)" class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50">Hapus</button>
+                                    <a :href="r.edit" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="pencil" class="ui-action-icon" aria-hidden="true"></i>Edit</a>
+                                    <button type="button" @click="detail.open = false; ask((r.serial ? 'SN ' + r.serial : r.lokasi), r.hapus)" class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i>Hapus</button>
                                 </div>
                             </div>
                             <dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-4">
@@ -187,8 +187,8 @@
             <h2 class="text-lg font-semibold text-navy-900">Hapus asset ini?</h2>
             <p class="mt-1 text-sm text-slate-600"><span class="font-medium" x-text="del.name"></span> akan dihapus dari daftar. Riwayat transaksinya tetap tersimpan.</p>
             <div class="mt-5 flex justify-end gap-2">
-                <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60" x-text="del.loading ? 'Menghapus...' : 'Ya, hapus'"></button>
+                <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i><span x-text="del.loading ? 'Menghapus...' : 'Ya, hapus'"></span></button>
             </div>
         </form>
     </div>

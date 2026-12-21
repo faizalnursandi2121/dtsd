@@ -61,8 +61,8 @@
         </div>
 
         <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            <button name="action" value="draft" :disabled="loading" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60">Simpan draf</button>
-            <button name="action" value="finish" :disabled="loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60">Simpan dan selesaikan</button>
+            <button name="action" value="draft" :disabled="loading" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i>Simpan draf</button>
+            <button name="action" value="finish" :disabled="loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i>Simpan dan selesaikan</button>
         </div>
     </form>
 
@@ -72,8 +72,8 @@
             <h2 class="text-lg font-semibold text-navy-900">Hapus checklist ini?</h2>
             <p class="mt-1 text-sm text-slate-600">Checklist beserta hasil isiannya akan dihapus permanen.</p>
             <div class="mt-5 flex justify-end gap-2">
-                <button type="button" @click="del = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                <button class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700">Ya, hapus</button>
+                <button type="button" @click="del = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                <button class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i>Ya, hapus</button>
             </div>
         </form>
     </div>

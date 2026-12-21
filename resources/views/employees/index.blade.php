@@ -48,8 +48,8 @@
             <select name="job_title" class="{{ $sel }}"><option value="">Semua jabatan</option>@foreach ($jobTitles as $j)<option @selected(request('job_title') === $j)>{{ $j }}</option>@endforeach</select>
         </div>
         <div class="mt-2 flex gap-2">
-            <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Terapkan</button>
-            @if ($filtered)<a href="{{ route('employees.index', $region ? ['region_id' => $region] : []) }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif
+            <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>
+            @if ($filtered)<a href="{{ route('employees.index', $region ? ['region_id' => $region] : []) }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif
         </div>
     </form>
 
@@ -107,9 +107,9 @@
                     </div>
                     <p class="mt-2 text-sm text-slate-600">{{ $e->loc_name }} · {{ $e->region_name }}</p>
                     <div class="mt-3 flex gap-2 border-t border-slate-100 pt-3">
-                        <button @click='detail = { open: true, d: {{ json_encode($data($e)) }} }' class="flex-1 rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700">Detail</button>
+                        <button @click='detail = { open: true, d: {{ json_encode($data($e)) }} }' class="flex-1 rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700"><i data-lucide="eye" class="ui-action-icon" aria-hidden="true"></i>Detail</button>
                         @if ($isSA)
-                            <button @click='edit({{ json_encode($data($e)) }})' class="flex-1 rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700">Edit</button>
+                            <button @click='edit({{ json_encode($data($e)) }})' class="flex-1 rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700"><i data-lucide="pencil" class="ui-action-icon" aria-hidden="true"></i>Edit</button>
                             <button @click='ask({{ json_encode($e->full_name) }}, {{ $e->id }})' class="rounded-lg border border-red-200 px-3 py-2 text-red-600" aria-label="Hapus"><i data-lucide="trash-2" class="h-4 w-4"></i></button>
                         @endif
                     </div>
@@ -158,8 +158,8 @@
                         </select></div>
                 </div>
                 <div class="mt-6 flex justify-end gap-2">
-                    <button type="button" @click="form.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                    <button :disabled="form.loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60" x-text="form.loading ? 'Menyimpan...' : 'Simpan'"></button>
+                    <button type="button" @click="form.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                    <button :disabled="form.loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i><span x-text="form.loading ? 'Menyimpan...' : 'Simpan'"></span></button>
                 </div>
             </form>
         </div>
@@ -171,8 +171,8 @@
                 <h2 class="text-lg font-semibold text-navy-900">Hapus karyawan ini?</h2>
                 <p class="mt-1 text-sm text-slate-600"><span class="font-medium" x-text="del.name"></span> akan dihapus permanen. Untuk karyawan yang sudah tidak bekerja, lebih baik ubah statusnya menjadi Nonaktif.</p>
                 <div class="mt-5 flex justify-end gap-2">
-                    <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                    <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60" x-text="del.loading ? 'Menghapus...' : 'Ya, hapus'"></button>
+                    <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                    <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i><span x-text="del.loading ? 'Menghapus...' : 'Ya, hapus'"></span></button>
                 </div>
             </form>
         </div>

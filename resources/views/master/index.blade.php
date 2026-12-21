@@ -27,7 +27,7 @@
         <form method="GET" class="flex gap-2">
             <input name="q" value="{{ $q }}" placeholder="Cari nama..." class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm sm:w-64 focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-200">
             <button class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-600 hover:bg-slate-50" aria-label="Cari"><i data-lucide="search" class="h-4 w-4"></i></button>
-            @if ($q !== '')<a href="{{ route('master.index', $entity) }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif
+            @if ($q !== '')<a href="{{ route('master.index', $entity) }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif
         </form>
         <button @click="add()" class="flex items-center justify-center gap-2 rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900">
             <i data-lucide="plus" class="h-4 w-4"></i> Tambah {{ $cfg['title'] }}
@@ -135,8 +135,8 @@
                 @endforeach
             </div>
             <div class="mt-6 flex justify-end gap-2">
-                <button type="button" @click="form.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                <button :disabled="form.loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60" x-text="form.loading ? 'Menyimpan...' : 'Simpan'"></button>
+                <button type="button" @click="form.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                <button :disabled="form.loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i><span x-text="form.loading ? 'Menyimpan...' : 'Simpan'"></span></button>
             </div>
         </form>
     </div>
@@ -149,8 +149,8 @@
             <h2 class="text-lg font-semibold text-navy-900">Hapus data ini?</h2>
             <p class="mt-1 text-sm text-slate-600"><span class="font-medium" x-text="del.name"></span> akan dihapus permanen. Data yang masih dipakai tidak bisa dihapus.</p>
             <div class="mt-5 flex justify-end gap-2">
-                <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60" x-text="del.loading ? 'Menghapus...' : 'Ya, hapus'"></button>
+                <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i><span x-text="del.loading ? 'Menghapus...' : 'Ya, hapus'"></span></button>
             </div>
         </form>
     </div>

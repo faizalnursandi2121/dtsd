@@ -10,8 +10,8 @@
     <form method="GET" class="flex flex-col gap-2 sm:flex-row">
         <input name="q" value="{{ $q }}" placeholder="Cari judul atau deskripsi..." class="{{ $sel }} sm:w-72">
         <select name="category" class="{{ $sel }}"><option value="">Semua kategori</option>@foreach ($categories as $c)<option @selected($cat === $c)>{{ $c }}</option>@endforeach</select>
-        <div class="flex gap-2"><button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Cari</button>
-        @if ($q !== '' || $cat)<a href="{{ route('wi.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif</div>
+        <div class="flex gap-2"><button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="search" class="ui-action-icon" aria-hidden="true"></i>Cari</button>
+        @if ($q !== '' || $cat)<a href="{{ route('wi.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif</div>
     </form>
     @if ($isSA)<a href="{{ route('wi.create') }}" class="flex items-center justify-center gap-2 rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="plus" class="h-4 w-4"></i> Tambah Work Instruction</a>@endif
 </div>
@@ -27,8 +27,8 @@
         <label class="flex cursor-pointer items-center gap-2 font-medium text-slate-700"><input type="checkbox" class="rounded border-slate-300" :checked="pilih.length === semua.length && semua.length > 0" @change="pilih = $event.target.checked ? [...semua] : []"> Pilih semua</label>
         <span class="text-slate-500" x-text="pilih.length + ' template dipilih'"></span>
         <span class="ml-auto flex gap-2">
-            <button type="submit" formaction="{{ route('wi.bulk.pdf') }}" :disabled="pilih.length === 0" class="rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900 disabled:cursor-not-allowed disabled:opacity-40">Unduh PDF</button>
-            <button type="submit" formaction="{{ route('wi.bulk.print') }}" formtarget="_blank" :disabled="pilih.length === 0" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">Cetak</button>
+            <button type="submit" formaction="{{ route('wi.bulk.pdf') }}" :disabled="pilih.length === 0" class="rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900 disabled:cursor-not-allowed disabled:opacity-40"><i data-lucide="download" class="ui-action-icon" aria-hidden="true"></i>Unduh PDF</button>
+            <button type="submit" formaction="{{ route('wi.bulk.print') }}" formtarget="_blank" :disabled="pilih.length === 0" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"><i data-lucide="printer" class="ui-action-icon" aria-hidden="true"></i>Cetak</button>
         </span>
     </div>
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

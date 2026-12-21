@@ -182,8 +182,8 @@
                     @foreach ($pmNotif->where('is_new', true) as $n)<li class="flex items-center justify-between gap-2 px-3 py-2"><span class="font-medium">{{ $n->location->name }}</span><span class="shrink-0 text-slate-600">{{ $n->planned_date->format('d/m/Y') }}</span></li>@endforeach
                 </ul>
                 <div class="mt-5 flex justify-end gap-2">
-                    <button type="button" @click="pmModal = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Nanti</button>
-                    <a href="{{ route('pm.index', ['mine' => 1]) }}" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900">Lihat jadwal</a>
+                    <button type="button" @click="pmModal = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Nanti</button>
+                    <a href="{{ route('pm.index', ['mine' => 1]) }}" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="calendar-clock" class="ui-action-icon" aria-hidden="true"></i>Lihat jadwal</a>
                 </div>
             </div>
         </div>

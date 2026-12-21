@@ -44,8 +44,8 @@
             </template>
             <p class="text-xs text-slate-500">Menghapus kolom akan menyembunyikan isiannya di semua layanan pelanggan yang memakai jenis ini.</p>
         </div>
-        <div class="flex justify-end gap-2"><a href="{{ route('master.jenis.index') }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</a>
-            <button :disabled="loading" class="rounded-lg bg-navy-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60">Simpan</button></div>
+        <div class="flex justify-end gap-2"><a href="{{ route('master.jenis.index') }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</a>
+            <button :disabled="loading" class="rounded-lg bg-navy-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i>Simpan</button></div>
     </form>
 </div>
 @endsection

@@ -15,7 +15,7 @@
             <input name="q" value="{{ $q }}" placeholder="Cari pelanggan atau alamat..." class="{{ $sel }} sm:w-64">
             <select name="region_id" class="{{ $sel }}"><option value="">Semua wilayah</option>@foreach ($regions as $id => $n)<option value="{{ $id }}" @selected(request('region_id') == $id)>{{ $n }}</option>@endforeach</select>
             <select name="status" class="{{ $sel }}"><option value="">Semua status</option><option value="aktif" @selected(request('status') === 'aktif')>Aktif</option><option value="nonaktif" @selected(request('status') === 'nonaktif')>Nonaktif</option></select>
-            <div class="flex gap-2"><button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Cari</button>@if ($filtered)<a href="{{ route('master.pelanggan.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif</div>
+            <div class="flex gap-2"><button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="search" class="ui-action-icon" aria-hidden="true"></i>Cari</button>@if ($filtered)<a href="{{ route('master.pelanggan.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif</div>
         </form>
         <div class="flex gap-2">@include('partials.export-menu', ['route' => 'master.pelanggan.export'])<a href="{{ route('master.pelanggan.create') }}" class="flex items-center justify-center gap-2 rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="plus" class="h-4 w-4"></i> Tambah Pelanggan</a></div>
     </div>
@@ -39,7 +39,7 @@
                         <td class="px-4 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $r->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' }}">{{ $r->is_active ? 'Aktif' : 'Nonaktif' }}</span></td>
                         <td class="px-4 py-3">
                             <div class="flex justify-end gap-1">
-                                <a href="{{ route('master.pelanggan.edit', $r) }}" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" title="Edit"><i data-lucide="pencil" class="h-4 w-4"></i></a>
+                                <a href="{{ route('master.pelanggan.edit', $r) }}" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" title="Edit" aria-label="Edit"><i data-lucide="pencil" class="h-4 w-4"></i></a>
                                 <form method="POST" action="{{ route('master.pelanggan.toggle', $r) }}">@csrf @method('PATCH')<button class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" title="{{ $r->is_active ? 'Nonaktifkan' : 'Aktifkan' }}"><i data-lucide="toggle-right" class="h-4 w-4"></i></button></form>
                                 <button type="button" @click='ask({{ json_encode($r->name) }}, "{{ route('master.pelanggan.destroy', $r) }}")' class="rounded-lg p-2 text-red-600 hover:bg-red-50" title="Hapus"><i data-lucide="trash-2" class="h-4 w-4"></i></button>
                             </div>
@@ -58,8 +58,8 @@
             <h2 class="text-lg font-semibold text-navy-900">Hapus pelanggan?</h2>
             <p class="mt-1 text-sm text-slate-600"><span class="font-medium" x-text="del.name"></span> beserta PIC dan layanannya akan dihapus. Pelanggan yang masih dipakai data lain tidak bisa dihapus.</p>
             <div class="mt-5 flex justify-end gap-2">
-                <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60">Ya, hapus</button>
+                <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i>Ya, hapus</button>
             </div>
         </form>
     </div>

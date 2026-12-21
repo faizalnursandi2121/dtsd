@@ -16,8 +16,8 @@
     <select name="kuota" class="{{ $sel }}"><option value="">Semua kuota</option><option value="1" @selected(request('kuota') === '1')>1 bulan sekali</option><option value="3" @selected(request('kuota') === '3')>3 bulan sekali</option></select>
     <input type="month" name="bulan" value="{{ request('bulan', $ref->format('Y-m')) }}" class="{{ $sel }}" title="Periode (bulan acuan)">
     <select name="status" class="{{ $sel }}"><option value="">Semua status</option><option @selected(request('status') === 'Sudah')>Sudah</option><option @selected(request('status') === 'Belum')>Belum</option></select>
-    <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Terapkan</button>
-    @if (request()->hasAny(['region_id', 'status', 'kuota', 'bulan']))<a href="{{ route('pm.quota') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif
+    <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>
+    @if (request()->hasAny(['region_id', 'status', 'kuota', 'bulan']))<a href="{{ route('pm.quota') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif
     <span class="ml-auto">@include('partials.export-menu', ['route' => 'pm.quota.export'])</span>
     <span class="flex gap-3 text-sm"><span class="flex items-center gap-1 text-emerald-700"><i data-lucide="circle-check" class="h-4 w-4"></i> Sudah {{ $sudah }}</span><span class="flex items-center gap-1 text-red-600"><i data-lucide="circle-alert" class="h-4 w-4"></i> Belum {{ $belum }}</span></span>
 </form>
@@ -36,7 +36,7 @@
                 </td>
                 <td class="whitespace-nowrap px-4 py-2.5">{{ $r['realized'] ? $r['realized']->format('d/m/Y') : '—' }}</td>
                 <td class="px-4 py-2.5 text-right">
-                    @if ($isSA && $r['interval'] && $r['sudah'] === false && ! $r['open'])<a href="{{ route('pm.create', ['location_id' => $r['loc']->id]) }}" class="rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900">Jadwalkan</a>
+                    @if ($isSA && $r['interval'] && $r['sudah'] === false && ! $r['open'])<a href="{{ route('pm.create', ['location_id' => $r['loc']->id]) }}" class="rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900"><i data-lucide="calendar-check" class="ui-action-icon" aria-hidden="true"></i>Jadwalkan</a>
                     @elseif ($r['open'])<span class="text-xs text-slate-500">Terjadwal {{ $r['open']->planned_date->format('d/m/Y') }}</span>@endif
                 </td>
             </tr>

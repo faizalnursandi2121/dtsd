@@ -18,8 +18,8 @@
         <label class="flex items-center gap-2 text-sm text-slate-600">Dari <input type="date" name="from" value="{{ request('from') }}" class="{{ $sel }} flex-1"></label>
         <label class="flex items-center gap-2 text-sm text-slate-600">Sampai <input type="date" name="to" value="{{ request('to') }}" class="{{ $sel }} flex-1"></label>
     </div>
-    <div class="mt-2 flex gap-2"><button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Terapkan</button>
-        @if ($filtered)<a href="{{ route('checklists.history') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif</div>
+    <div class="mt-2 flex gap-2"><button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>
+        @if ($filtered)<a href="{{ route('checklists.history') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif</div>
 </form>
 
 @if ($rows->isEmpty())
@@ -41,8 +41,8 @@
                 </div>
                 <div class="flex shrink-0 gap-2">
                     <a href="{{ route('checklists.show', $c) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">{{ $c->status === 'Draf' ? 'Lanjutkan' : 'Buka' }}</a>
-                    <a href="{{ route('checklists.pdf', $c) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">PDF</a>
-                    <a href="{{ route('checklists.print', $c) }}" target="_blank" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Cetak</a>
+                    <a href="{{ route('checklists.pdf', $c) }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="file-text" class="ui-action-icon" aria-hidden="true"></i>PDF</a>
+                    <a href="{{ route('checklists.print', $c) }}" target="_blank" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="printer" class="ui-action-icon" aria-hidden="true"></i>Cetak</a>
                 </div>
             </div>
         @endforeach

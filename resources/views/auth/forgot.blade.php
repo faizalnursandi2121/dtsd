@@ -10,7 +10,7 @@
         <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-200">
     </div>
-    <button :disabled="loading" class="w-full rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60">Kirim permintaan</button>
-    <a href="{{ route('login') }}" class="block text-center text-sm font-medium text-navy-600 hover:underline">Kembali ke halaman masuk</a>
+    <button :disabled="loading" class="w-full rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="file-up" class="ui-action-icon" aria-hidden="true"></i>Kirim permintaan</button>
+    <a href="{{ route('login') }}" class="block text-center text-sm font-medium text-navy-600 hover:underline"><i data-lucide="arrow-left" class="ui-action-icon" aria-hidden="true"></i>Kembali ke halaman masuk</a>
 </form>
 @endsection

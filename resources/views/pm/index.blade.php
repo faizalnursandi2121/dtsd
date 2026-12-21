@@ -24,7 +24,7 @@
      @keydown.escape.window="if ($event.target.tagName !== 'SELECT') { m.open = false }">
 
     <div class="mb-4 rounded-md border border-sky-200 bg-sky-50 px-4 py-2.5 text-xs text-sky-900">
-        Super Admin membuat jadwal PM untuk teknisi sesuai lokasinya. Satu jadwal dapat dikerjakan lebih dari satu teknisi. Setelah PM dilakukan, teknisi <b>mengirim laporan</b> (wajib upload file) dan PM baru berstatus <b>Terlaksana</b> setelah <b>disetujui Super Admin</b>. Teknisi juga bisa menandai <b>Pending</b> atau <b>Jadwalkan ulang</b> bila tidak bisa visit. Kuota per lokasi ada di menu <a href="{{ route('pm.quota') }}" class="font-semibold underline">Kuota PM</a>.
+        Super Admin membuat jadwal PM untuk teknisi sesuai lokasinya. Satu jadwal dapat dikerjakan lebih dari satu teknisi. Setelah PM dilakukan, teknisi <b>mengirim laporan</b> (wajib upload file) dan PM baru berstatus <b>Terlaksana</b> setelah <b>disetujui Super Admin</b>. Teknisi juga bisa menandai <b>Pending</b> atau <b>Jadwalkan ulang</b> bila tidak bisa visit. Kuota per lokasi ada di menu <a href="{{ route('pm.quota') }}" class="font-semibold underline"><i data-lucide="calendar-clock" class="ui-action-icon" aria-hidden="true"></i>Kuota PM</a>.
     </div>
 
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -40,7 +40,7 @@
             <input type="month" name="bulan" value="{{ request('bulan') }}" class="{{ $sel }}" title="Bulan rencana">
             @if ($isSA)<label class="flex items-center gap-2 px-1 text-sm text-slate-700"><input type="checkbox" name="mine" value="1" @checked(request('mine')) class="rounded border-slate-300"> Jadwal saya</label>@endif
         </div>
-        <div class="mt-2 flex items-center gap-2"><button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Terapkan</button>@if ($filtered)<a href="{{ route('pm.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif<span class="ml-auto">@include('partials.export-menu', ['route' => 'pm.export'])</span></div>
+        <div class="mt-2 flex items-center gap-2"><button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>@if ($filtered)<a href="{{ route('pm.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif<span class="ml-auto">@include('partials.export-menu', ['route' => 'pm.export'])</span></div>
     </form>
 
     @if ($rows->isEmpty())
@@ -68,16 +68,16 @@
                         <td class="px-4 py-3">
                             <div class="flex flex-wrap justify-end gap-1">
                                 @if ($can)
-                                    <button type="button" @click='ask("reschedule", "{{ route('pm.reschedule', $p) }}", {{ json_encode($p->location->name) }}, "{{ $p->planned_date->format('d/m/Y') }}")' class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Jadwalkan ulang</button>
-                                    <button type="button" @click='ask("complete", "{{ route('pm.complete', $p) }}", {{ json_encode($p->location->name) }}, "")' class="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">Kirim laporan</button>
-                                    @if ($p->status !== 'Pending')<button type="button" @click='ask("pending", "{{ route('pm.pending', $p) }}", {{ json_encode($p->location->name) }}, "")' class="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-100">Pending</button>@endif
+                                    <button type="button" @click='ask("reschedule", "{{ route('pm.reschedule', $p) }}", {{ json_encode($p->location->name) }}, "{{ $p->planned_date->format('d/m/Y') }}")' class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="calendar-clock" class="ui-action-icon" aria-hidden="true"></i>Jadwalkan ulang</button>
+                                    <button type="button" @click='ask("complete", "{{ route('pm.complete', $p) }}", {{ json_encode($p->location->name) }}, "")' class="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"><i data-lucide="file-up" class="ui-action-icon" aria-hidden="true"></i>Kirim laporan</button>
+                                    @if ($p->status !== 'Pending')<button type="button" @click='ask("pending", "{{ route('pm.pending', $p) }}", {{ json_encode($p->location->name) }}, "")' class="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-100"><i data-lucide="calendar-clock" class="ui-action-icon" aria-hidden="true"></i>Pending</button>@endif
                                 @endif
                                 @if ($isSA && $p->isAwaiting())
-                                    <button type="button" @click='ask("approve", "{{ route('pm.approve', $p) }}", {{ json_encode($p->location->name) }}, "")' class="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700">Setujui</button>
-                                    <button type="button" @click='ask("reject", "{{ route('pm.reject', $p) }}", {{ json_encode($p->location->name) }}, "")' class="rounded-lg border border-orange-300 bg-orange-50 px-2.5 py-1.5 text-xs font-medium text-orange-800 hover:bg-orange-100">Tolak</button>
+                                    <button type="button" @click='ask("approve", "{{ route('pm.approve', $p) }}", {{ json_encode($p->location->name) }}, "")' class="rounded-lg bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"><i data-lucide="circle-check" class="ui-action-icon" aria-hidden="true"></i>Setujui</button>
+                                    <button type="button" @click='ask("reject", "{{ route('pm.reject', $p) }}", {{ json_encode($p->location->name) }}, "")' class="rounded-lg border border-orange-300 bg-orange-50 px-2.5 py-1.5 text-xs font-medium text-orange-800 hover:bg-orange-100"><i data-lucide="circle-alert" class="ui-action-icon" aria-hidden="true"></i>Tolak</button>
                                 @endif
                                 @if ($isSA)
-                                    @if ($p->isOpen())<a href="{{ route('pm.edit', $p) }}" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" title="Edit"><i data-lucide="pencil" class="h-4 w-4"></i></a>@endif
+                                    @if ($p->isOpen())<a href="{{ route('pm.edit', $p) }}" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" title="Edit" aria-label="Edit"><i data-lucide="pencil" class="h-4 w-4"></i></a>@endif
                                     <button type="button" @click='ask("delete", "{{ route('pm.destroy', $p) }}", {{ json_encode($p->location->name) }}, "")' class="rounded-lg p-2 text-red-600 hover:bg-red-50" title="Hapus"><i data-lucide="trash-2" class="h-4 w-4"></i></button>
                                 @endif
                             </div>
@@ -125,8 +125,8 @@
             <template x-if="m.type === 'reject'"><div class="mt-3"><label class="mb-1 block text-sm font-medium">Alasan penolakan / bagian yang perlu direvisi</label><textarea name="review_notes" required maxlength="1000" rows="3" class="{{ $in }}"></textarea></div></template>
             <p x-show="m.type === 'delete'" class="mt-2 text-sm text-slate-600">Jadwal beserta riwayat jadwal ulangnya akan dihapus permanen.</p>
             <div class="mt-5 flex justify-end gap-2">
-                <button type="button" @click="m.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                <button :disabled="m.loading" class="rounded-lg px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60" :class="m.type === 'delete' ? 'bg-red-600 hover:bg-red-700' : 'bg-navy-800 hover:bg-navy-900'" x-text="m.loading ? 'Menyimpan...' : (m.type === 'delete' ? 'Hapus' : 'Simpan')"></button>
+                <button type="button" @click="m.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                <button :disabled="m.loading" class="rounded-lg px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60" :class="m.type === 'delete' ? 'bg-red-600 hover:bg-red-700' : 'bg-navy-800 hover:bg-navy-900'"><span x-show="m.type === 'delete'" x-cloak><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i></span><span x-show="m.type !== 'delete'" x-cloak><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i></span><span x-text="m.loading ? 'Menyimpan...' : (m.type === 'delete' ? 'Hapus' : 'Simpan')"></span></button>
             </div>
         </form>
     </div>

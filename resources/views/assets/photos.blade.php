@@ -60,7 +60,7 @@
             <div><label class="{{ $lab }}">Keterangan <span class="font-normal text-slate-400">(opsional)</span></label><input name="caption" value="{{ old('caption') }}" maxlength="200" class="{{ $in }}" placeholder="Contoh: Pengecekan Q1, kondisi baik"></div>
         </div>
         <div class="flex justify-end">
-            <button :disabled="busy || !previews.length" class="rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 disabled:opacity-50" x-text="busy ? 'Mengunggah...' : 'Unggah foto'"></button>
+            <button :disabled="busy || !previews.length" class="rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 disabled:opacity-50"><i data-lucide="upload" class="ui-action-icon" aria-hidden="true"></i><span x-text="busy ? 'Mengunggah...' : 'Unggah foto'"></span></button>
         </div>
     </form>
 

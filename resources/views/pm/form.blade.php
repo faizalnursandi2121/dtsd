@@ -37,7 +37,7 @@
             <p class="mt-1 text-xs text-slate-500">Hanya teknisi (Admin) yang ditugaskan pada lokasi tersebut yang muncul (atur di Kelola User).</p></div>
         <div><label class="{{ $lab }}">Tanggal PM</label><input type="date" name="scheduled_date" value="{{ old('scheduled_date', $pm?->scheduled_date?->toDateString()) }}" required class="{{ $in }}"></div>
         <div><label class="{{ $lab }}">Catatan <span class="font-normal text-slate-400">(opsional)</span></label><textarea name="notes" rows="3" maxlength="2000" class="{{ $in }}">{{ old('notes', $pm?->notes) }}</textarea></div>
-        <div class="flex justify-end gap-2"><a href="{{ route('pm.index') }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</a><button class="rounded-lg bg-navy-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-900">Simpan</button></div>
+        <div class="flex justify-end gap-2"><a href="{{ route('pm.index') }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</a><button class="rounded-lg bg-navy-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i>Simpan</button></div>
     </form>
 </div>
 @endsection

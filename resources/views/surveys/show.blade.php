@@ -30,7 +30,7 @@
                 <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
                     <span class="flex min-w-0 items-center gap-2"><i data-lucide="file-text" class="h-4 w-4 shrink-0 text-slate-400"></i><span class="truncate font-medium">{{ $f->original_name }}</span><span class="shrink-0 text-xs text-slate-500">{{ $f->sizeLabel() }}</span></span>
                     <span class="flex gap-2">
-                        @if ($f->previewable())<a href="{{ route('surveys.file', $f) }}" target="_blank" rel="noopener" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Lihat</a>@endif
+                        @if ($f->previewable())<a href="{{ route('surveys.file', $f) }}" target="_blank" rel="noopener" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="eye" class="ui-action-icon" aria-hidden="true"></i>Lihat</a>@endif
                         <a href="{{ route('surveys.file', [$f, 'unduh' => 1]) }}" class="flex items-center gap-1 rounded-lg bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900"><i data-lucide="download" class="h-3.5 w-3.5"></i> Unduh</a>
                     </span>
                 </li>
@@ -45,8 +45,8 @@
             <h2 class="text-lg font-semibold text-navy-900">Hapus laporan survei?</h2>
             <p class="mt-1 text-sm text-slate-600">Laporan beserta seluruh filenya akan dihapus permanen.</p>
             <div class="mt-5 flex justify-end gap-2">
-                <button type="button" @click="del = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                <button :disabled="loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60" x-text="loading ? 'Menghapus...' : 'Ya, hapus'"></button>
+                <button type="button" @click="del = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                <button :disabled="loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i><span x-text="loading ? 'Menghapus...' : 'Ya, hapus'"></span></button>
             </div>
         </form>
     </div>

@@ -60,7 +60,7 @@
                     @if ($a->isImage())
                         <figure class="overflow-hidden rounded-lg ring-1 ring-slate-200">
                             <img src="{{ route('wi.attachment', [$a, 'inline' => 1]) }}" alt="{{ $a->original_name }}" class="max-h-64 w-full object-contain">
-                            <figcaption class="flex items-center justify-between gap-2 bg-slate-50 px-3 py-2 text-xs"><span class="truncate">{{ $a->original_name }}</span><a href="{{ route('wi.attachment', $a) }}" class="print:hidden font-medium text-navy-600 hover:underline">Unduh</a></figcaption>
+                            <figcaption class="flex items-center justify-between gap-2 bg-slate-50 px-3 py-2 text-xs"><span class="truncate">{{ $a->original_name }}</span><a href="{{ route('wi.attachment', $a) }}" class="print:hidden font-medium text-navy-600 hover:underline"><i data-lucide="download" class="ui-action-icon" aria-hidden="true"></i>Unduh</a></figcaption>
                         </figure>
                     @else
                         <a href="{{ route('wi.attachment', $a) }}" class="flex items-center gap-3 rounded-lg p-3 text-sm ring-1 ring-slate-200 hover:bg-slate-50">
@@ -81,8 +81,8 @@
                 <h2 class="text-lg font-semibold text-navy-900">Hapus Work Instruction ini?</h2>
                 <p class="mt-1 text-sm text-slate-600">"{{ $wi->title }}" akan dihapus dari daftar. Checklist yang sudah dibuat dari WI ini tetap tersimpan.</p>
                 <div class="mt-5 flex justify-end gap-2">
-                    <button type="button" @click="del = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                    <button :disabled="loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60">Ya, hapus</button>
+                    <button type="button" @click="del = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                    <button :disabled="loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i>Ya, hapus</button>
                 </div>
             </form>
         </div>

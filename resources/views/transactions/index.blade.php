@@ -32,8 +32,8 @@
             <label class="flex items-center gap-2 text-sm text-slate-600">Sampai <input type="date" name="to" value="{{ request('to') }}" class="{{ $sel }} flex-1"></label>
         </div>
         <div class="mt-2 flex flex-wrap items-center gap-2">
-            <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Terapkan</button>
-            @if ($filtered)<a href="{{ route('transactions.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif
+            <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>
+            @if ($filtered)<a href="{{ route('transactions.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif
         </div>
     </form>
 
@@ -74,7 +74,7 @@
                             @if ($isSA)
                                 <td class="px-4 py-3 text-right">
                                     @unless ($t->voided_at)
-                                        <button @click='ask({{ json_encode($t->type.' '.$t->quantity.' - '.($t->asset?->label() ?? '')) }}, "{{ route('transactions.void', $t->id) }}")' class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">Batalkan</button>
+                                        <button @click='ask({{ json_encode($t->type.' '.$t->quantity.' - '.($t->asset?->label() ?? '')) }}, "{{ route('transactions.void', $t->id) }}")' class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batalkan</button>
                                     @endunless
                                 </td>
                             @endif
@@ -96,7 +96,7 @@
                     <p class="mt-1 text-xs text-slate-500">{{ $t->location->name }} · {{ $t->manager->name }}</p>
                     @if ($t->notes)<p class="mt-1 text-sm">{{ $t->notes }}</p>@endif
                     @if ($t->voided_at)<p class="mt-1 text-xs font-medium text-red-600">Dibatalkan: {{ $t->void_reason }}</p>
-                    @elseif ($isSA)<button @click='ask({{ json_encode($t->type.' '.$t->quantity.' - '.($t->asset?->label() ?? '')) }}, "{{ route('transactions.void', $t->id) }}")' class="mt-3 w-full rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700">Batalkan</button>@endif
+                    @elseif ($isSA)<button @click='ask({{ json_encode($t->type.' '.$t->quantity.' - '.($t->asset?->label() ?? '')) }}, "{{ route('transactions.void', $t->id) }}")' class="mt-3 w-full rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batalkan</button>@endif
                 </div>
             @endforeach
         </div>
@@ -137,8 +137,8 @@
                 <div><label class="mb-1 block text-sm font-medium">Keterangan</label><textarea name="notes" rows="2" class="{{ $in }}">{{ old('notes') }}</textarea></div>
             </div>
             <div class="mt-6 flex justify-end gap-2">
-                <button type="button" @click="form.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                <button :disabled="form.loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60" x-text="form.loading ? 'Menyimpan...' : 'Simpan'"></button>
+                <button type="button" @click="form.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                <button :disabled="form.loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="save" class="ui-action-icon" aria-hidden="true"></i><span x-text="form.loading ? 'Menyimpan...' : 'Simpan'"></span></button>
             </div>
         </form>
     </div>
@@ -152,8 +152,8 @@
             <label class="mt-3 mb-1 block text-sm font-medium">Alasan pembatalan</label>
             <input name="void_reason" required maxlength="255" class="{{ $in }}">
             <div class="mt-5 flex justify-end gap-2">
-                <button type="button" @click="batal.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Kembali</button>
-                <button :disabled="batal.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60" x-text="batal.loading ? 'Memproses...' : 'Ya, batalkan'"></button>
+                <button type="button" @click="batal.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="arrow-left" class="ui-action-icon" aria-hidden="true"></i>Kembali</button>
+                <button :disabled="batal.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i><span x-text="batal.loading ? 'Memproses...' : 'Ya, batalkan'"></span></button>
             </div>
         </form>
     </div>

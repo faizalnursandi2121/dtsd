@@ -22,7 +22,7 @@
                     <td class="px-4 py-3 text-xs">{{ $used[$r->id] ?? 0 }} layanan</td>
                     <td class="px-4 py-3"><span class="rounded-full px-2.5 py-0.5 text-xs font-medium {{ $r->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' }}">{{ $r->is_active ? 'Aktif' : 'Nonaktif' }}</span></td>
                     <td class="px-4 py-3"><div class="flex justify-end gap-1">
-                        <a href="{{ route('master.jenis.edit', $r) }}" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" title="Edit"><i data-lucide="pencil" class="h-4 w-4"></i></a>
+                        <a href="{{ route('master.jenis.edit', $r) }}" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" title="Edit" aria-label="Edit"><i data-lucide="pencil" class="h-4 w-4"></i></a>
                         <form method="POST" action="{{ route('master.jenis.toggle', $r) }}">@csrf @method('PATCH')<button class="rounded-lg p-2 text-slate-600 hover:bg-slate-100" title="{{ $r->is_active ? 'Nonaktifkan' : 'Aktifkan' }}"><i data-lucide="toggle-right" class="h-4 w-4"></i></button></form>
                         <button type="button" @click='del = { open: true, action: "{{ route('master.jenis.destroy', $r) }}", name: {{ json_encode($r->name) }} }' class="rounded-lg p-2 text-red-600 hover:bg-red-50" title="Hapus"><i data-lucide="trash-2" class="h-4 w-4"></i></button>
                     </div></td>
@@ -36,7 +36,7 @@
         <form method="POST" :action="del.action" class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">@csrf @method('DELETE')
             <h2 class="text-lg font-semibold text-navy-900">Hapus jenis layanan?</h2>
             <p class="mt-1 text-sm text-slate-600"><span class="font-medium" x-text="del.name"></span> beserta kolomnya akan dihapus. Jenis yang masih dipakai pelanggan tidak bisa dihapus.</p>
-            <div class="mt-5 flex justify-end gap-2"><button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button><button class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700">Ya, hapus</button></div>
+            <div class="mt-5 flex justify-end gap-2"><button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button><button class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i>Ya, hapus</button></div>
         </form>
     </div>
 </div>

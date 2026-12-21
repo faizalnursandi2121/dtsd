@@ -24,8 +24,8 @@
             <div class="flex items-center gap-2 lg:col-span-2"><input type="date" name="from" value="{{ request('from') }}" class="{{ $sel }} w-full" title="Dari tanggal"><span class="text-slate-400">–</span><input type="date" name="to" value="{{ request('to') }}" class="{{ $sel }} w-full" title="Sampai tanggal"></div>
         </div>
         <div class="mt-2 flex flex-wrap items-center gap-2">
-            <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900">Terapkan</button>
-            @if ($filtered)<a href="{{ route('surveys.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200">Reset</a>@endif
+            <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>
+            @if ($filtered)<a href="{{ route('surveys.index') }}" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-200"><i data-lucide="rotate-ccw" class="ui-action-icon" aria-hidden="true"></i>Reset</a>@endif
         </div>
     </form>
 
@@ -74,8 +74,8 @@
                     <p class="text-xs text-slate-500">{{ $s->survey_date->format('d/m/Y') }} · {{ $s->uploader->name }} · {{ $s->files_count }} file</p>
                     @if ($s->manageableBy($me))
                         <div class="mt-3 flex gap-2 border-t border-slate-100 pt-3">
-                            <a href="{{ route('surveys.edit', $s) }}" class="flex-1 rounded-lg border border-slate-300 py-2 text-center text-sm font-medium text-slate-700">Edit</a>
-                            <button type="button" @click='ask({{ json_encode($s->title) }}, "{{ route('surveys.destroy', $s) }}")' class="flex-1 rounded-lg border border-red-200 py-2 text-sm font-medium text-red-600">Hapus</button>
+                            <a href="{{ route('surveys.edit', $s) }}" class="flex-1 rounded-lg border border-slate-300 py-2 text-center text-sm font-medium text-slate-700"><i data-lucide="pencil" class="ui-action-icon" aria-hidden="true"></i>Edit</a>
+                            <button type="button" @click='ask({{ json_encode($s->title) }}, "{{ route('surveys.destroy', $s) }}")' class="flex-1 rounded-lg border border-red-200 py-2 text-sm font-medium text-red-600"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i>Hapus</button>
                         </div>
                     @endif
                 </div>
@@ -91,8 +91,8 @@
             <h2 class="text-lg font-semibold text-navy-900">Hapus laporan survei?</h2>
             <p class="mt-1 text-sm text-slate-600"><span class="font-medium" x-text="del.name"></span> beserta seluruh filenya akan dihapus permanen.</p>
             <div class="mt-5 flex justify-end gap-2">
-                <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
-                <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60" x-text="del.loading ? 'Menghapus...' : 'Ya, hapus'"></button>
+                <button type="button" @click="del.open = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Batal</button>
+                <button :disabled="del.loading" class="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"><i data-lucide="trash-2" class="ui-action-icon" aria-hidden="true"></i><span x-text="del.loading ? 'Menghapus...' : 'Ya, hapus'"></span></button>
             </div>
         </form>
     </div>

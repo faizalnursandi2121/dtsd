@@ -1,0 +1,9 @@
+/* Ikon pendamping label tindakan. Teks tetap menjadi nama aksesibel kontrol. */
+.ui-action-icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-inline-end: 0.4em;
+    vertical-align: -0.15em;
+    flex-shrink: 0;
+}
