@@ -22,21 +22,23 @@
 @endif
 
 {{-- Filter --}}
-<form method="GET" class="mb-5 bento-card p-3 ">
+<details class="mb-5 bento-card p-3" open x-data="{ expanded: window.innerWidth >= 640 || @js($filtered) }" :open="expanded" @toggle="expanded = $el.open">
+    <summary class="cursor-pointer text-sm font-semibold text-navy-900">Filter dashboard @if($filtered)<span class="font-normal text-slate-500">· aktif</span>@endif</summary>
+<form method="GET" class="mt-3">
     <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
         @if ($isSA)
-            <select name="region_id" class="{{ $sel }}"><option value="">Semua wilayah</option>@foreach ($regions as $id => $n)<option value="{{ $id }}" @selected($f['region_id'] == $id)>{{ $n }}</option>@endforeach</select>
+            <select name="region_id" aria-label="Wilayah" class="{{ $sel }}"><option value="">Semua wilayah</option>@foreach ($regions as $id => $n)<option value="{{ $id }}" @selected($f['region_id'] == $id)>{{ $n }}</option>@endforeach</select>
         @else
-            <select disabled class="{{ $sel }} bg-slate-100"><option>{{ auth()->user()->region->name }} (terkunci)</option></select>
+            <select disabled aria-label="Wilayah" class="{{ $sel }} bg-slate-100"><option>{{ auth()->user()->region->name }} (terkunci)</option></select>
         @endif
-        <select name="location_id" class="{{ $sel }}"><option value="">Semua lokasi</option>@foreach ($locations as $l)<option value="{{ $l->id }}" @selected($f['location_id'] == $l->id)>{{ ! $f['region_id'] ? $l->region->name.' · ' : '' }}{{ $l->name }}</option>@endforeach</select>
+        <select name="location_id" aria-label="Lokasi" class="{{ $sel }}"><option value="">Semua lokasi</option>@foreach ($locations as $l)<option value="{{ $l->id }}" @selected($f['location_id'] == $l->id)>{{ ! $f['region_id'] ? $l->region->name.' · ' : '' }}{{ $l->name }}</option>@endforeach</select>
         @if ($isSA)
-            <select name="manager_id" class="{{ $sel }}"><option value="">Semua pengelola</option>@foreach ($managers as $m)<option value="{{ $m->id }}" @selected($f['manager_id'] == $m->id)>{{ $m->name }}</option>@endforeach</select>
+            <select name="manager_id" aria-label="Pengelola" class="{{ $sel }}"><option value="">Semua pengelola</option>@foreach ($managers as $m)<option value="{{ $m->id }}" @selected($f['manager_id'] == $m->id)>{{ $m->name }}</option>@endforeach</select>
         @else
-            <select disabled class="{{ $sel }} bg-slate-100"><option>{{ auth()->user()->name }} (terkunci)</option></select>
+            <select disabled aria-label="Pengelola" class="{{ $sel }} bg-slate-100"><option>{{ auth()->user()->name }} (terkunci)</option></select>
         @endif
-        <select name="category_id" class="{{ $sel }}"><option value="">Semua kategori</option>@foreach ($cats as $c)<option value="{{ $c->id }}" @selected($f['category_id'] == $c->id)>{{ $c->name }}</option>@endforeach</select>
-        <select name="sub_category_id" class="{{ $sel }}"><option value="">Semua sub kategori</option>@foreach ($subs as $s)<option value="{{ $s->id }}" @selected($f['sub_category_id'] == $s->id)>{{ ! $f['category_id'] ? $s->category->name.' · ' : '' }}{{ $s->name }}</option>@endforeach</select>
+        <select name="category_id" aria-label="Kategori" class="{{ $sel }}"><option value="">Semua kategori</option>@foreach ($cats as $c)<option value="{{ $c->id }}" @selected($f['category_id'] == $c->id)>{{ $c->name }}</option>@endforeach</select>
+        <select name="sub_category_id" aria-label="Sub kategori" class="{{ $sel }}"><option value="">Semua sub kategori</option>@foreach ($subs as $s)<option value="{{ $s->id }}" @selected($f['sub_category_id'] == $s->id)>{{ ! $f['category_id'] ? $s->category->name.' · ' : '' }}{{ $s->name }}</option>@endforeach</select>
     </div>
     <div class="mt-2 flex flex-wrap items-center gap-2">
         <button class="rounded-lg bg-navy-800 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="filter" class="ui-action-icon" aria-hidden="true"></i>Terapkan</button>
@@ -44,39 +46,34 @@
         <span class="text-xs text-slate-500">Daftar lokasi dan sub kategori menyesuaikan wilayah dan kategori setelah Terapkan.</span>
     </div>
 </form>
-
-{{-- Banner info --}}
-<div x-data="{ show: true }" x-show="show" class="mb-4 flex items-center justify-between gap-3 rounded bg-[#00C0EF] px-4 py-2.5 text-xs text-white shadow-sm sm:text-[13px]">
-    <span class="flex items-center gap-2"><i data-lucide="info" class="h-4 w-4 shrink-0"></i><span><strong>SERVICE DELIVERY LIVE:</strong> {{ $fmt($grand) }} asset (tanpa Consumables) dan {{ $fmt($empActive) }} karyawan aktif tercatat sesuai filter yang dipilih.</span></span>
-    <button type="button" @click="show = false" class="px-1 font-bold text-white/80 hover:text-white" aria-label="Tutup">×</button>
-</div>
+</details>
 
 @if (! empty($pmCal))
 @include('dashboard._pm_calendar', ['cal' => $pmCal])
 @endif
 
 {{-- Kartu asset --}}
-<div x-data="{ detail: null }" class="mb-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-7">
-    <div class="tile bg-[#1AB394]">
+<div x-data="{ detail: null }" class="mb-5 grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-7">
+    <div class="tile" style="background: #006b57">
         <div class="p-3.5 pb-4">
             <p class="font-mono text-3xl font-extrabold tracking-tight">{{ $fmt($grand) }}</p>
-            <p class="mt-1 text-xs font-medium text-white/95">Total asset</p>
-            <p class="mt-1 text-[10px] text-white/80">Tanpa Consumables (satuan berbeda)</p>
+            <p class="mt-1 text-xs font-medium text-white">Total asset</p>
+            <p class="mt-1 text-xs text-white">Tanpa Consumables (satuan berbeda)</p>
             <div class="tile-watermark"><i data-lucide="barcode" class="h-16 w-16"></i></div>
         </div>
-        <a href="{{ route('assets.index') }}" class="tile-footer"><span>view all</span><i data-lucide="circle-arrow-right" class="h-3.5 w-3.5"></i></a>
+        <a href="{{ route('assets.index') }}" class="tile-footer"><span>Lihat semua</span><i data-lucide="circle-arrow-right" class="h-3.5 w-3.5"></i></a>
     </div>
     @foreach ($cards as $i => $c)
         @php $rows = $perSub->get($cats[$i]->id, collect()); @endphp
-        <div class="tile" style="background: {{ ['#D81B60', '#F39C12', '#605CA8', '#E08E0B', '#0073B7'][$i % 5] }}">
+        <div class="tile" style="background: {{ ['#a9134c', '#805000', '#514b91', '#805000', '#005b91'][$i % 5] }}">
             <div class="p-3.5 pb-4">
                 <p class="font-mono {{ $c['consumable'] ? 'text-base leading-snug' : 'text-3xl' }} font-extrabold tracking-tight">{{ $c['value'] }}</p>
-                <p class="mt-1 text-xs font-medium text-white/95">{{ $c['name'] }}@if ($c['consumable']) <span class="text-[10px] font-normal text-white/80">· per satuan</span>@endif</p>
+                <p class="mt-1 text-xs font-medium text-white">{{ $c['name'] }}@if ($c['consumable']) <span class="text-xs font-normal">· per satuan</span>@endif</p>
                 <div class="tile-watermark"><i data-lucide="{{ $catIcon($i) }}" class="h-16 w-16"></i></div>
             </div>
-            <button type="button" @click="detail = {{ $cats[$i]->id }}" title="Detail barang {{ $c['name'] }}" aria-label="Detail barang {{ $c['name'] }}" class="tile-footer"><span>detail barang</span><i data-lucide="circle-arrow-right" class="h-3.5 w-3.5"></i></button>
+            <button type="button" @click="detail = {{ $cats[$i]->id }}" title="Detail barang {{ $c['name'] }}" aria-label="Detail barang {{ $c['name'] }}" class="tile-footer"><span>Lihat detail</span><i data-lucide="circle-arrow-right" class="h-3.5 w-3.5"></i></button>
         </div>
-        <div x-show="detail === {{ $cats[$i]->id }}" x-cloak x-transition.opacity class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-0 sm:items-center sm:p-4" @mousedown.self="detail = null" @keydown.escape.window="if ($event.target.tagName !== 'SELECT') { detail = null }">
+        <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="detail === {{ $cats[$i]->id }}" x-cloak x-transition.opacity class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-0 sm:items-center sm:p-4" @mousedown.self="detail = null" @keydown.escape.window="if ($event.target.tagName !== 'SELECT') { detail = null }">
             <div class="max-h-[85vh] w-full max-w-3xl overflow-hidden rounded-t-2xl bg-white shadow-xl sm:rounded-2xl">
                 <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                     <div><h3 class="font-semibold text-navy-900">Detail barang: {{ $c['name'] }}</h3><p class="text-xs text-slate-500">Mengikuti filter yang sedang aktif</p></div>
@@ -110,11 +107,11 @@
     <div class="tile bg-[#0073B7]">
         <div class="p-3.5 pb-4">
             <p class="font-mono text-3xl font-extrabold tracking-tight">{{ $fmt($empTotal) }}</p>
-            <p class="mt-1 text-xs font-medium text-white/95">Karyawan</p>
-            <p class="mt-1 text-[10px] text-white/80">{{ $fmt($empActive) }} aktif</p>
+            <p class="mt-1 text-xs font-medium text-white">Karyawan</p>
+            <p class="mt-1 text-xs text-white">{{ $fmt($empActive) }} aktif</p>
             <div class="tile-watermark"><i data-lucide="users" class="h-16 w-16"></i></div>
         </div>
-        <a href="{{ route('employees.index') }}" class="tile-footer"><span>view all</span><i data-lucide="circle-arrow-right" class="h-3.5 w-3.5"></i></a>
+        <a href="{{ route('employees.index') }}" class="tile-footer"><span>Lihat semua</span><i data-lucide="circle-arrow-right" class="h-3.5 w-3.5"></i></a>
     </div>
 </div>
 
@@ -127,7 +124,7 @@
         <div class="bento-card p-4 "><p class="text-xs text-slate-500">Nonaktif</p><p class="text-2xl font-bold text-slate-500">{{ $empTotal - $empActive }}</p></div>
     </div>
     <div class="overflow-hidden bento-card lg:col-span-2">
-        <div class="max-h-72 overflow-y-auto">
+        <div class="max-h-72 overflow-auto">
             <table class="min-w-full text-sm">
                 <thead class="sticky top-0 bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500"><tr><th class="px-4 py-2.5">Wilayah</th><th class="px-4 py-2.5">Lokasi penempatan</th><th class="px-4 py-2.5 text-right">Aktif</th><th class="px-4 py-2.5 text-right">Nonaktif</th><th class="px-4 py-2.5 text-right">Total</th></tr></thead>
                 <tbody class="divide-y divide-slate-100">
@@ -150,7 +147,7 @@
         @else
             @php
                 $vals = $perRegion->pluck('total')->map(fn ($x) => (int) $x)->all();
-                $max = max($vals); $step = max(1, (int) ceil($max / 4 / ($max > 20 ? 5 : 1)) * ($max > 20 ? 5 : 1)); $top = $step * (int) ceil($max / $step);
+                $max = max($vals); $step = max(1, (int) ceil($max / 4 / ($max > 20 ? 5 : 1)) * ($max > 20 ? 5 : 1)); $top = max(1, $step * (int) ceil($max / $step));
                 $n = count($vals); $W = 600; $H = 260; $L = 34; $B = 38; $T = 16; $slot = ($W - $L) / $n; $bw = min(46, $slot * 0.6);
             @endphp
             <svg viewBox="0 0 {{ $W }} {{ $H }}" class="mt-3 h-64 w-full" role="img" aria-label="Grafik batang total asset per wilayah">
@@ -169,6 +166,7 @@
                     </g>
                 @endforeach
             </svg>
+            <details class="mt-3 text-sm"><summary class="cursor-pointer font-medium text-navy-800">Lihat data per wilayah</summary><ul class="mt-2 space-y-1">@foreach ($perRegion as $row)<li>{{ $row->label }}: {{ $fmt($row->total) }}</li>@endforeach</ul></details>
         @endif
     </div>
     <div class="bento-card p-5  lg:col-span-2">

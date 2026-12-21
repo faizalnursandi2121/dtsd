@@ -139,7 +139,7 @@
     @endif
 
     {{-- Modal detail --}}
-    <div x-show="detail.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="detail.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="detail.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="detail.open = false">
         <div class="flex max-h-[90vh] w-full max-w-4xl flex-col rounded-t-2xl bg-white shadow-xl sm:rounded-2xl">
             <div class="flex items-start justify-between gap-3 border-b border-slate-200 p-4">
                 <div><h2 class="text-lg font-semibold text-navy-900">Rincian asset</h2><p class="text-sm text-slate-500" x-text="detail.title"></p></div>
@@ -180,7 +180,7 @@
     </div>
 
     {{-- Konfirmasi hapus --}}
-    <div x-show="del.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="del.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del.open = false">
         <form method="POST" :action="del.action" @submit="del.loading = true" class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
             @csrf @method('DELETE')
             <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-red-100 text-red-600"><i data-lucide="trash-2" class="h-5 w-5"></i></div>

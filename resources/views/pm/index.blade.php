@@ -7,7 +7,7 @@
     $isSA = $me->isSuperAdmin();
     $sel = 'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-200';
     $in = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-200';
-    $filtered = collect(['status', 'location_id', 'bulan'] + ($isSA ? ['assigned_to', 'mine'] : []))->contains(fn ($k) => filled(request($k)));
+    $filtered = collect(array_merge(['status', 'location_id', 'bulan'], $isSA ? ['assigned_to', 'mine'] : []))->contains(fn ($k) => filled(request($k)));
     $badge = fn ($s) => match ($s) {
         'Terlaksana' => 'bg-emerald-100 text-emerald-800',
         'Pending' => 'bg-amber-100 text-amber-800',
@@ -95,7 +95,7 @@
         <div class="mt-4">{{ $rows->links() }}</div>
     @endif
 
-    <div x-show="m.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="m.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="m.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="m.open = false">
         <form method="POST" :action="m.action" enctype="multipart/form-data" @submit="m.loading = true" class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
             @csrf
             <template x-if="m.type === 'delete'"><input type="hidden" name="_method" value="DELETE"></template>

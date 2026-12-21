@@ -5,14 +5,16 @@
 @php
     $in = 'w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-200';
     $blank = ['name' => '', 'email' => '', 'role' => 'admin', 'region_id' => '', 'location_ids' => []];
-    $rowData = fn ($u) => ['name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'region_id' => (string) $u->region_id,
+    $reopen = $errors->any() && old('_ui_form') === 'user';
+    $editId = old('_ui_mode') === 'edit' && ctype_digit((string) old('_ui_id')) ? (int) old('_ui_id') : null;
+    $rowData = fn ($u) => ['id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'region_id' => (string) $u->region_id,
         'location_ids' => $u->locations->pluck('id')->map(fn ($x) => (string) $x)->values()->all()];
     // Ringkasan akses untuk kolom Wilayah: Super Admin semua, Admin wilayah + jumlah lokasi.
     $akses = fn ($u) => $u->isSuperAdmin() ? ['Semua wilayah', 'Semua lokasi'] : [$u->region?->name ?? '-', $u->locations->count().' lokasi'];
 @endphp
 <div x-data="{
         locs: @js($locMap),
-        form: { open: false, mode: 'add', action: '', data: {}, loading: false },
+        form: { open: @js($reopen), mode: @js($editId ? 'edit' : 'add'), action: @js($editId ? route('users.update', $editId) : route('users.store')), data: @js($reopen ? array_merge($blank, old(), ['id' => $editId]) : $blank), loading: false },
         conf: { open: false, text: '', action: '', btn: '', danger: false, loading: false },
         add() { this.form = { open: true, mode: 'add', action: '{{ route('users.store') }}', data: @js($blank), loading: false } },
         edit(d, a) { this.form = { open: true, mode: 'edit', action: a, data: d, loading: false } },
@@ -88,7 +90,8 @@
                         <div class="min-w-0"><p class="font-semibold text-navy-900">{{ $u->name }}</p><p class="truncate text-sm text-slate-500">{{ $u->email }}</p></div>
                         <span class="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium {{ $u->is_active ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' }}">{{ $u->is_active ? 'Aktif' : 'Nonaktif' }}</span>
                     </div>
-                    <p class="mt-2 text-sm text-slate-600">{{ $u->roleLabel() }} · @php [$w, $l] = $akses($u); @endphp{{ $w }} · {{ $l }}</p>
+                    @php([$w, $l] = $akses($u))
+                    <p class="mt-2 text-sm text-slate-600">{{ $u->roleLabel() }} · {{ $w }} · {{ $l }}</p>
                     <div class="mt-3 flex gap-2 border-t border-slate-100 pt-3">
                         <button @click='edit({{ json_encode($rowData($u)) }}, "{{ route('users.update', $u) }}")' class="flex-1 rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700"><i data-lucide="pencil" class="ui-action-icon" aria-hidden="true"></i>Edit</button>
                         <button @click='ask({{ json_encode("Reset password {$u->name}? Password lama tidak berlaku lagi dan user otomatis keluar.") }}, "{{ route('users.reset', $u) }}", "Ya, reset", false)' class="flex-1 rounded-lg border border-slate-300 py-2 text-sm font-medium text-slate-700"><i data-lucide="key-round" class="ui-action-icon" aria-hidden="true"></i>Reset password</button>
@@ -104,14 +107,18 @@
     @endif
 
     {{-- Modal tambah/edit --}}
-    <div x-show="form.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="form.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="form.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="form.open = false">
         <form method="POST" :action="form.action" @submit="form.loading = true" class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl">
             @csrf
+            <input type="hidden" name="_ui_form" value="user">
+            <input type="hidden" name="_ui_mode" :value="form.mode">
+            <input type="hidden" name="_ui_id" :value="form.data.id || ''">
             <input type="hidden" name="_method" :value="form.mode === 'edit' ? 'PUT' : 'POST'">
             <h2 class="mb-4 text-lg font-semibold text-navy-900" x-text="form.mode === 'edit' ? 'Edit User' : 'Tambah User'"></h2>
+            @if ($reopen)<x-form-errors />@endif
             <div class="space-y-4">
-                <div><label class="mb-1 block text-sm font-medium">Nama</label><input name="name" x-model="form.data.name" required class="{{ $in }}"></div>
-                <div><label class="mb-1 block text-sm font-medium">Email</label><input name="email" type="email" x-model="form.data.email" required class="{{ $in }}"></div>
+                <div><label for="user-name" class="mb-1 block text-sm font-medium">Nama</label><input id="user-name" name="name" x-model="form.data.name" required class="{{ $in }}" @error('name') aria-invalid="true" aria-describedby="user-name-error" @enderror>@error('name')<p id="user-name-error" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror</div>
+                <div><label for="user-email" class="mb-1 block text-sm font-medium">Email</label><input id="user-email" name="email" type="email" x-model="form.data.email" required class="{{ $in }}" @error('email') aria-invalid="true" aria-describedby="user-email-error" @enderror>@error('email')<p id="user-email-error" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror</div>
                 <div><label class="mb-1 block text-sm font-medium">Peran</label>
                     <select name="role" x-model="form.data.role" class="{{ $in }}"><option value="admin">Admin</option><option value="super_admin">Super Admin</option></select></div>
                 <div x-show="form.data.role === 'admin'"><label class="mb-1 block text-sm font-medium">Wilayah</label>
@@ -147,7 +154,7 @@
     </div>
 
     {{-- Konfirmasi umum --}}
-    <div x-show="conf.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="conf.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="conf.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="conf.open = false">
         <form method="POST" :action="conf.action" @submit="conf.loading = true" class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
             @csrf
             <input type="hidden" name="_method" :value="conf.method || (conf.action.endsWith('/status') ? 'PATCH' : 'POST')">

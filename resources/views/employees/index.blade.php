@@ -13,10 +13,11 @@
     $data = fn ($e) => ['id' => $e->id, 'nrp' => $e->nrp, 'full_name' => $e->full_name, 'job_title' => $e->job_title, 'whatsapp' => $e->whatsapp, 'email' => $e->email,
         'location_id' => (string) $e->location_id, 'status' => $e->status, 'wilayah' => $e->region_name, 'lokasi' => $e->loc_name, 'wa' => $e->waNumber()];
     $blank = ['nrp' => '', 'full_name' => '', 'job_title' => 'SD Staff', 'whatsapp' => '', 'email' => '', 'location_id' => '', 'status' => 'Aktif'];
+    $editId = old('_ui_mode') === 'edit' && ctype_digit((string) old('_ui_id')) ? (int) old('_ui_id') : null;
 @endphp
 
 <div x-data="{
-        form: { open: {{ $errors->any() && old('nrp') !== null ? 'true' : 'false' }}, mode: 'add', action: '{{ route('employees.index') }}', data: @js(old('nrp') !== null ? old() : $blank), loading: false },
+        form: { open: {{ $errors->any() && old('nrp') !== null ? 'true' : 'false' }}, mode: @js($editId ? 'edit' : 'add'), action: @js($editId ? route('employees.update', $editId) : route('employees.index')), data: @js(old('nrp') !== null ? array_merge($blank, old(), ['id' => $editId]) : $blank), loading: false },
         detail: { open: false, d: {} },
         del: { open: false, action: '', name: '', loading: false },
         add() { this.form = { open: true, mode: 'add', action: '{{ route('employees.index') }}', data: @js($blank), loading: false } },
@@ -120,7 +121,7 @@
     @endif
 
     {{-- Detail --}}
-    <div x-show="detail.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="detail.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="detail.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="detail.open = false">
         <div class="w-full max-w-md rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl">
             <div class="flex items-start justify-between"><div><h2 class="text-lg font-semibold text-navy-900" x-text="detail.d.full_name"></h2><p class="text-sm text-slate-500" x-text="detail.d.nrp"></p></div>
                 <button @click="detail.open = false" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Tutup"><i data-lucide="x" class="h-5 w-5"></i></button></div>
@@ -135,12 +136,14 @@
     </div>
 
     @if ($isSA)
-        <div x-show="form.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="form.open = false">
+        <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="form.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="form.open = false">
             <form method="POST" :action="form.action" @submit="form.loading = true" class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl">
                 @csrf
+                <input type="hidden" name="_ui_mode" :value="form.mode">
+                <input type="hidden" name="_ui_id" :value="form.data.id || ''">
                 <input type="hidden" name="_method" :value="form.mode === 'edit' ? 'PUT' : 'POST'">
                 <h2 class="mb-4 text-lg font-semibold text-navy-900" x-text="form.mode === 'edit' ? 'Edit Karyawan' : 'Tambah Karyawan'"></h2>
-                @if ($errors->any())<div class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">@foreach ($errors->all() as $er)<p>{{ $er }}</p>@endforeach</div>@endif
+                <x-form-errors />
                 <div class="space-y-4">
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div><label class="mb-1 block text-sm font-medium">NRP</label><input name="nrp" x-model="form.data.nrp" required class="{{ $in }}"></div>
@@ -164,7 +167,7 @@
             </form>
         </div>
 
-        <div x-show="del.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del.open = false">
+        <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="del.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del.open = false">
             <form method="POST" :action="del.action" @submit="del.loading = true" class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
                 @csrf @method('DELETE')
                 <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-red-100 text-red-600"><i data-lucide="trash-2" class="h-5 w-5"></i></div>

@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="{{ asset('css/ui-icons.css') }}?v={{ @filemtime(public_path('css/ui-icons.css')) }}">
 <script src="{{ asset('js/icons.js') }}?v={{ @filemtime(public_path('js/icons.js')) }}"></script>
 <script defer src="{{ asset('js/alpine.min.js') }}"></script>
+<script defer src="{{ asset('js/ui.js') }}?v={{ @filemtime(public_path('js/ui.js')) }}"></script>
 <script>
 window.addEventListener('load', function () {
     setTimeout(function () {

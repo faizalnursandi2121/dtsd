@@ -7,3 +7,18 @@
     vertical-align: -0.15em;
     flex-shrink: 0;
 }
+
+/* Consistent focus and touch area for compact header controls. */
+:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+label:has(input.sr-only:focus-visible) { outline: 2px solid #2563eb; outline-offset: 2px; }
+.ui-checklist-actions { position: sticky; bottom: 0; z-index: 10; padding: 0.75rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 0.5rem; }
+header button[aria-label="Buka atau tutup menu"], header button[aria-label="Keluar"], header button[aria-label="Notifikasi jadwal PM"] {
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

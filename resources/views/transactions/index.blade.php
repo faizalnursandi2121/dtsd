@@ -104,11 +104,11 @@
     @endif
 
     {{-- Modal catat transaksi --}}
-    <div x-show="form.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="form.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="form.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4" @mousedown.self="form.open = false">
         <form method="POST" action="{{ route('transactions.store') }}" @submit="form.loading = true" class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl">
             @csrf
             <h2 class="mb-4 text-lg font-semibold text-navy-900">Catat Transaksi</h2>
-            @if ($errors->any())<div class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">@foreach ($errors->all() as $e)<p>{{ $e }}</p>@endforeach</div>@endif
+            <x-form-errors />
             <div class="space-y-4">
                 <div>
                     <span class="mb-1 block text-sm font-medium">Jenis</span>
@@ -144,7 +144,7 @@
     </div>
 
     {{-- Batalkan transaksi (Super Admin) --}}
-    <div x-show="batal.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="batal.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="batal.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="batal.open = false">
         <form method="POST" :action="batal.action" @submit="batal.loading = true" class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
             @csrf
             <h2 class="text-lg font-semibold text-navy-900">Batalkan transaksi?</h2>

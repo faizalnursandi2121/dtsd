@@ -32,7 +32,7 @@
         </table>
     </div>
     @endif
-    <div x-show="del.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="del.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del.open = false">
         <form method="POST" :action="del.action" class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">@csrf @method('DELETE')
             <h2 class="text-lg font-semibold text-navy-900">Hapus jenis layanan?</h2>
             <p class="mt-1 text-sm text-slate-600"><span class="font-medium" x-text="del.name"></span> beserta kolomnya akan dihapus. Jenis yang masih dipakai pelanggan tidak bisa dihapus.</p>

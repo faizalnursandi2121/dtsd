@@ -110,7 +110,6 @@
                 <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-500 text-[11px] font-bold text-white">{{ $initials }}</span>
                 <span class="hidden text-xs font-medium text-slate-100 md:inline">{{ $u->name }}</span>
             </a>
-            <span class="h-2 w-2 rounded-full bg-emerald-400" title="{{ $u->roleLabel() }} online"></span>
             <form method="POST" action="{{ route('logout') }}">@csrf
                 <button title="Keluar" aria-label="Keluar" class="rounded p-1.5 text-slate-300 transition hover:bg-navy-900 hover:text-white"><i data-lucide="log-out" class="h-4 w-4"></i></button>
             </form>
@@ -140,7 +139,7 @@
     </nav>
     <div class="shrink-0 border-t border-white/10 p-3 text-[11px] text-slate-400" :class="{ 'lg:hidden': mini }">
         <p class="truncate font-semibold text-slate-200">{{ $u->roleLabel() }}</p>
-        <p class="mt-0.5 flex items-center gap-1 truncate text-[10px] text-emerald-400"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span> Online{{ $u->region ? ' • '.$u->region->name : '' }}</p>
+        @if ($u->region)<p class="mt-0.5 truncate text-xs text-slate-300">{{ $u->region->name }}</p>@endif
     </div>
 </aside>
 
@@ -167,13 +166,11 @@
                 <i data-lucide="triangle-alert" class="mt-0.5 h-4 w-4 shrink-0"></i><span>{{ session('warning') }}</span>
             </div>
         @endif
-        @if ($errors->any())
-            <div class="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
-                <ul class="list-inside list-disc space-y-0.5">@foreach ($errors->all() as $err)<li>{{ $err }}</li>@endforeach</ul>
-            </div>
-        @endif
+        @unless ((request()->routeIs('users.*') && old('_ui_form') === 'user') || (request()->routeIs('master.*') && old('_ui_form') === 'master') || (request()->routeIs('employees.*') && old('nrp') !== null) || (request()->routeIs('transactions.*') && old('type') !== null))
+            <x-form-errors />
+        @endunless
         @if ($pmPopup ?? false)
-        <div x-show="pmModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="pmModal = false">
+        <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="pmModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="pmModal = false">
             <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
                 <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-sky-100 text-sky-700"><i data-lucide="calendar-clock" class="h-5 w-5"></i></div>
                 <h2 class="text-lg font-semibold text-navy-900">Anda mendapat jadwal PM</h2>

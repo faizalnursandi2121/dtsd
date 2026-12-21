@@ -100,7 +100,7 @@
     </div>
 
     {{-- Perbesar foto --}}
-    <div x-show="light.open" x-cloak x-transition.opacity class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy-950/80 p-4" @mousedown.self="light.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="light.open" x-cloak x-transition.opacity class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy-950/80 p-4" @mousedown.self="light.open = false">
         <button type="button" @click="light.open = false" class="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20" aria-label="Tutup"><i data-lucide="x" class="h-5 w-5"></i></button>
         <img :src="light.src" alt="" class="max-h-[80vh] max-w-full rounded-xl shadow-2xl">
         <p class="mt-3 text-sm text-white" x-text="light.cap"></p>

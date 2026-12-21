@@ -6,6 +6,8 @@
     $in = 'w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-200';
     $blank = [];
     foreach ($cfg['fields'] as $f) { $blank[$f['key']] = $f['type'] === 'check' ? false : ''; }
+    $reopen = $errors->any() && old('_ui_form') === 'master';
+    $editId = old('_ui_mode') === 'edit' && ctype_digit((string) old('_ui_id')) ? (int) old('_ui_id') : null;
     $rowData = function ($r) use ($cfg) {
         $d = [];
         foreach ($cfg['fields'] as $f) { $d[$f['key']] = $f['type'] === 'check' ? (bool) $r->{$f['key']} : (string) $r->{$f['key']}; }
@@ -14,10 +16,10 @@
 @endphp
 
 <div x-data="{
-        form: { open: false, mode: 'add', action: '', data: {}, loading: false },
+        form: { open: @js($reopen), mode: @js($editId ? 'edit' : 'add'), action: @js($editId ? route('master.update', [$entity, $editId]) : route('master.store', $entity)), data: @js($reopen ? array_merge($blank, old(), ['id' => $editId]) : $blank), loading: false },
         del: { open: false, action: '', name: '', loading: false },
         add() { this.form = { open: true, mode: 'add', action: '{{ route('master.store', $entity) }}', data: @js($blank), loading: false } },
-        edit(data, action) { this.form = { open: true, mode: 'edit', action: action, data: data, loading: false } },
+        edit(data, action) { data.id = action.split('/').pop(); this.form = { open: true, mode: 'edit', action: action, data: data, loading: false } },
         ask(name, action) { this.del = { open: true, action: action, name: name, loading: false } }
      }" @keydown.escape.window="if ($event.target.tagName !== 'SELECT') { form.open = false; del.open = false }">
 
@@ -110,11 +112,15 @@
     @endif
 
     {{-- Modal tambah/edit --}}
-    <div x-show="form.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4" @mousedown.self="form.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="form.open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4" @mousedown.self="form.open = false">
         <form method="POST" :action="form.action" @submit="form.loading = true" class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:rounded-2xl">
             @csrf
+            <input type="hidden" name="_ui_form" value="master">
+            <input type="hidden" name="_ui_mode" :value="form.mode">
+            <input type="hidden" name="_ui_id" :value="form.data.id || ''">
             <input type="hidden" name="_method" :value="form.mode === 'edit' ? 'PUT' : 'POST'">
             <h2 class="mb-4 text-lg font-semibold text-navy-900" x-text="(form.mode === 'edit' ? 'Edit ' : 'Tambah ') + '{{ $cfg['title'] }}'"></h2>
+            @if ($reopen)<x-form-errors />@endif
             <div class="space-y-4">
                 @foreach ($cfg['fields'] as $f)
                     @if ($f['type'] === 'check')
@@ -142,7 +148,7 @@
     </div>
 
     {{-- Konfirmasi hapus --}}
-    <div x-show="del.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del.open = false">
+    <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="del.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del.open = false">
         <form method="POST" :action="del.action" @submit="del.loading = true" class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
             @csrf @method('DELETE')
             <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-red-100 text-red-600"><i data-lucide="trash-2" class="h-5 w-5"></i></div>

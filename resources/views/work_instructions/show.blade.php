@@ -75,7 +75,7 @@
     </article>
 
     @if ($isSA)
-        <div x-show="del" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del = false">
+        <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="del" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="del = false">
             <form method="POST" action="{{ route('wi.destroy', $wi) }}" @submit="loading = true" class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
                 @csrf @method('DELETE')
                 <h2 class="text-lg font-semibold text-navy-900">Hapus Work Instruction ini?</h2>

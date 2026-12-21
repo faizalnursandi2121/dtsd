@@ -22,10 +22,10 @@
             @if ($editing)
                 <input value="{{ $category->name }}" disabled class="{{ $in }} bg-slate-100">
             @else
-                <select class="{{ $in }}" onchange="location.href='{{ route('assets.create') }}?category=' + this.value">
+                <select class="{{ $in }}" data-asset-category data-url="{{ route('assets.create') }}" aria-label="Kategori">
                     @foreach ($categories as $id => $n)<option value="{{ $id }}" @selected($id == $category->id)>{{ $n }}</option>@endforeach
                 </select>
-                <p class="mt-1 text-xs text-slate-500">Mengganti kategori memuat ulang form sesuai field kategori tersebut.</p>
+                <p class="mt-1 text-xs text-slate-500">Isian yang sesuai dipertahankan saat kategori berubah. File perlu dipilih kembali.</p>
             @endif
         </div>
 
