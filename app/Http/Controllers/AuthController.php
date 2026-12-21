@@ -12,8 +12,12 @@ use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    public function showLogin(\App\Services\InitialSetup $setup)
     {
+        if ($setup->available()) {
+            return redirect()->route('setup');
+        }
+
         return view('auth.login');
     }
 

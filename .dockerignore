@@ -1,6 +1,12 @@
 .git
 .env
+.env.*
 docker.env
+docker.env.*
+!.env.example
+.agents
+.codex
+.aws
 vendor
 node_modules
 storage

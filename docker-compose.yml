@@ -1,12 +1,17 @@
 # Data Teknis Service Delivery - Docker Compose
-# Pakai:  1) salin docker.env.example menjadi docker.env lalu isi   2) docker compose up -d --build
+# Konfigurasi berasal dari .env (juga disediakan oleh Environment di Dokploy).
 name: dtsd
 
 services:
   db:
     image: mysql:8.0
     restart: unless-stopped
-    env_file: docker.env
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?Isi MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER:?Isi MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Isi MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Isi MYSQL_ROOT_PASSWORD}
+      TZ: ${TZ:-Asia/Jakarta}
     command: >
       --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
       --innodb-buffer-pool-size=512M --max-connections=100
@@ -15,7 +20,7 @@ services:
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      test: ["CMD-SHELL", 'mysqladmin ping -h 127.0.0.1 -u"$$MYSQL_USER" --password="$$MYSQL_PASSWORD" --silent']
       interval: 10s
       timeout: 5s
       retries: 12
@@ -28,7 +33,7 @@ services:
       target: app
     image: dtsd-app
     restart: unless-stopped
-    env_file: docker.env
+    env_file: .env
     depends_on:
       db:
         condition: service_healthy
@@ -43,8 +48,6 @@ services:
     restart: unless-stopped
     depends_on:
       - app
-    ports:
-      - "8080:80"   # ubah angka kiri untuk mengganti port; di server pakai 80 atau di belakang proxy HTTPS
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/up >/dev/null || exit 1"]
       interval: 30s

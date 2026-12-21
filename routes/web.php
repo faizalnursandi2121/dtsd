@@ -4,6 +4,7 @@ use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AssetPhotoController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InitialSetupController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
@@ -17,6 +18,9 @@ use App\Http\Controllers\ServiceTypeController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\WorkInstructionController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/setup', [InitialSetupController::class, 'show'])->name('setup');
+Route::post('/setup', [InitialSetupController::class, 'store'])->middleware('throttle:5,1')->name('setup.store');
 
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
