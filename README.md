@@ -68,6 +68,10 @@ docker compose down
 
 Lihat dokumentasi resmi [Docker Compose di Dokploy](https://docs.dokploy.com/docs/core/docker-compose) dan [pengaturan domain Compose](https://docs.dokploy.com/docs/core/docker-compose/domains).
 
+## Tampilan tidak memuat CSS di Dokploy
+
+Jika situs dibuka melalui HTTPS tetapi tampil tanpa gaya, periksa tab Network atau Console pada browser. Pastikan `APP_URL` menggunakan alamat HTTPS yang benar dan atur `TRUST_PROXIES=true` di Environment Dokploy jika semua trafik melewati Traefik yang dipercaya. Tanpa pengaturan proxy tersebut, Laravel dapat menghasilkan URL aset HTTP yang diblokir browser sebagai mixed content. Simpan perubahan, deploy ulang, lalu muat ulang halaman tanpa cache. Jangan mengaktifkan kepercayaan proxy jika Nginx dapat diakses langsung oleh jaringan yang tidak dipercaya.
+
 ## Data dan pemeliharaan
 
 - Volume `db_data` menyimpan database; `app_storage` menyimpan unggahan dan data aplikasi. Nama volume aktual bergantung pada nama project Compose.
