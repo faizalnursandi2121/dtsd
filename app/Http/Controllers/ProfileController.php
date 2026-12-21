@@ -32,7 +32,7 @@ class ProfileController extends Controller
         $user = $request->user();
         $data = $request->validate([
             'current_password' => ['required', 'current_password'],
-            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers(), 'different:current_password'],
+            'password' => ['required', 'confirmed', Password::min(12)->letters()->numbers(), 'different:current_password'],
         ]);
         $user->update(['password' => $data['password'], 'must_change_password' => false]);
         $request->session()->regenerate();

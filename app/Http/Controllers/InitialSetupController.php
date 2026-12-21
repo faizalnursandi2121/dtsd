@@ -21,7 +21,7 @@ class InitialSetupController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:190'],
-            'password' => ['required', 'confirmed', Password::min(12)],
+            'password' => ['required', 'confirmed', Password::min(12)->letters()->numbers()],
             'setup_code' => ['required', 'string', 'size:64'],
         ]);
 

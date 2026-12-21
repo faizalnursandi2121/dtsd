@@ -44,7 +44,7 @@ Persyaratan: Docker Engine atau Docker Desktop dengan Docker Compose plugin, ser
    docker compose exec app cat /var/www/html/storage/app/.setup_token
    ```
 
-5. Buka [http://localhost:8080/setup](http://localhost:8080/setup), isi kode tersebut dan buat akun Super Admin pertama. Gunakan password minimal 12 karakter. Setelah berhasil, masuk melalui `/masuk` dan formulir setup akan ditutup permanen.
+5. Buka [http://localhost:8080/setup](http://localhost:8080/setup), isi kode tersebut dan buat akun Super Admin pertama. Gunakan password minimal 12 karakter yang mengandung huruf dan angka. Setelah berhasil, masuk melalui `/masuk` dan formulir setup akan ditutup permanen.
 
 File `docker/compose.local.yml` membuka port web hanya di loopback. Atur `WEB_PORT` di `.env` jika ingin memakai port lokal lain. Migrasi dan data dasar dibuat saat container aplikasi dimulai; akun pertama dan dokumen WI-SD-001 dibuat melalui setup browser.
 

@@ -27,6 +27,7 @@
             <i data-lucide="lock" class="input-icon" aria-hidden="true"></i>
             <input id="password" name="password" type="password" class="form-control" required minlength="12" autocomplete="new-password">
         </div>
+        <small class="form-help">Minimal 12 karakter, mengandung huruf dan angka.</small>
     </div>
     <div class="form-group">
         <label for="password_confirmation" class="form-label">Konfirmasi password</label>
@@ -41,7 +42,7 @@
             <i data-lucide="key-round" class="input-icon" aria-hidden="true"></i>
             <input id="setup_code" name="setup_code" type="text" class="form-control" required minlength="64" maxlength="64" autocomplete="off" spellcheck="false">
         </div>
-        <small class="form-help">Minta kode setup kepada pengelola server.</small>
+        <small class="form-help">Minta kode setup kepada pengelola server. Petunjuk untuk pengelola tersedia di README proyek.</small>
     </div>
     <button type="submit" class="btn-submit"><i data-lucide="user-plus" class="ui-action-icon" aria-hidden="true"></i>Buat akun Super Admin</button>
 </form>

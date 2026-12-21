@@ -25,7 +25,7 @@
             <input id="current_password" name="current_password" type="password" required autocomplete="current-password" class="{{ $in }}"></div>
         <div><label class="mb-1 block text-sm font-medium" for="password">Password baru</label>
             <input id="password" name="password" type="password" required autocomplete="new-password" class="{{ $in }}">
-            <p class="mt-1 text-xs text-slate-500">Minimal 8 karakter, mengandung huruf dan angka.</p></div>
+            <p class="mt-1 text-xs text-slate-500">Minimal 12 karakter, mengandung huruf dan angka.</p></div>
         <div><label class="mb-1 block text-sm font-medium" for="password_confirmation">Ulangi password baru</label>
             <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password" class="{{ $in }}"></div>
         <button :disabled="loading" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900 disabled:opacity-60"><i data-lucide="key-round" class="ui-action-icon" aria-hidden="true"></i>Ganti password</button>
