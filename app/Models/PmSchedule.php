@@ -15,9 +15,10 @@ class PmSchedule extends Model
     public function submitter() { return $this->belongsTo(User::class, 'submitted_by'); }
     public function reviewer() { return $this->belongsTo(User::class, 'reviewed_by'); }
     public function creator() { return $this->belongsTo(User::class, 'created_by'); }
+    public function pmReport() { return $this->hasOne(PmReport::class, 'pm_schedule_id'); }
     public function reschedules() { return $this->hasMany(PmReschedule::class)->orderBy('id'); }
 
-    /** Masih bisa dikerjakan teknisi: terjadwal, pending, atau laporan ditolak (perlu revisi). */
+    /** Masih terbuka: belum selesai (selesai otomatis saat Form PM Bulanan difinalisasi) dan belum dibatalkan. */
     public function isOpen(): bool { return in_array($this->status, ['Terjadwal', 'Pending', 'Ditolak'], true); }
 
     public function isAwaiting(): bool { return $this->status === 'Menunggu Approval'; }

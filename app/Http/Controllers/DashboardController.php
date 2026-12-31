@@ -58,8 +58,8 @@ class DashboardController extends Controller
         try {
             $m = preg_match('/^\d{4}-\d{2}$/', (string) $request->query('pm_bulan')) ? \Carbon\Carbon::createFromFormat('Y-m-d', $request->query('pm_bulan').'-01')->startOfDay() : now()->startOfMonth();
             $s = $m->copy()->startOfMonth(); $e = $m->copy()->endOfMonth();
-            $items = \App\Models\PmSchedule::with('location')->whereHas('technicians', fn ($w) => $w->where('users.id', $u->id))->where('status', '!=', 'Dibatalkan')
-                ->where(fn ($q) => $q->whereBetween('planned_date', [$s, $e])->orWhereBetween('realized_date', [$s, $e]))
+            $items = \App\Models\PmSchedule::with('location')->whereHas('technicians', fn ($w) => $w->where('users.id', $u->id))->where('status', 'Terjadwal') // yang sudah selesai tidak ditampilkan lagi
+                ->whereBetween('planned_date', [$s, $e])
                 ->orderBy('planned_date')->get();
             $days = [];
             foreach ($items as $i) {

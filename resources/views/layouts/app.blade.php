@@ -13,7 +13,6 @@
     // Jumlah untuk lencana menu; gagal query tidak boleh merusak halaman
     try { $badgeAsset = \App\Models\Asset::visibleTo($u)->count(); } catch (\Throwable $e) { $badgeAsset = null; }
     $badgePm = null;
-    if ($u->isSuperAdmin()) { try { $badgePm = \App\Models\PmSchedule::where('status', 'Menunggu Approval')->count() ?: null; } catch (\Throwable $e) { } }
     try { $badgeEmp = \App\Models\Employee::count(); } catch (\Throwable $e) { $badgeEmp = null; }
     // [label, ikon, url, pola route, lencana, warna lencana]
     $groups = [
@@ -26,6 +25,9 @@
         'Data Preventive Maintenance' => [
             ['Kuota PM', 'calendar-check', route('pm.quota'), 'pm.quota', null, null],
             ['Jadwal PM', 'calendar-clock', route('pm.index'), ['pm.index', 'pm.create', 'pm.edit'], $badgePm, 'bg-[#8B5CF6]'],
+            ['PM Harian', 'file-spreadsheet', route('pmr.index', 'harian'), 'pmr.harian', null, null],
+            ['PM Bulanan', 'file-text', route('pmr.index', 'bulanan'), 'pmr.bulanan', null, null],
+            ...($u->isSuperAdmin() ? [['Template', 'clipboard-check', route('pmt.index'), 'pmt.*', null, null]] : []),
         ],
         'Dokumen' => [
             ['Work Instruction', 'book-open-check', route('wi.index'), 'wi.*', null, null],
@@ -46,8 +48,8 @@
         try {
             $unseen = \Illuminate\Support\Facades\DB::table('pm_schedule_technicians')->where('user_id', $u->id)->whereNull('seen_at')->pluck('pm_schedule_id')->all();
             $pmNotif = \App\Models\PmSchedule::with('location')
-                ->whereHas('technicians', fn ($q) => $q->where('users.id', $u->id))->whereIn('status', ['Terjadwal', 'Ditolak'])
-                ->where(fn ($q) => $q->whereIn('id', $unseen)->orWhere('status', 'Ditolak')->orWhereDate('planned_date', '<=', today()->addDays(3)))
+                ->whereHas('technicians', fn ($q) => $q->where('users.id', $u->id))->where('status', 'Terjadwal')
+                ->where(fn ($q) => $q->whereIn('id', $unseen)->orWhereDate('planned_date', '<=', today()->addDays(3)))
                 ->orderBy('planned_date')->limit(8)->get();
             $pmNotif->each(fn ($n) => $n->is_new = in_array($n->id, $unseen, true));
             $pmNew = $pmNotif->where('is_new', true)->count();
@@ -88,7 +90,7 @@
             <div x-show="bell" x-cloak x-transition.opacity class="absolute right-0 z-50 mt-1.5 w-72 rounded-md border border-slate-200 bg-white text-xs text-slate-700 shadow-lg">
                 <p class="border-b border-slate-100 px-3 py-2 font-semibold text-navy-900">Jadwal PM Anda</p>
                 @forelse ($pmNotif as $n)
-                    <a href="{{ route('pm.index', ['mine' => 1]) }}" class="block border-b border-slate-50 px-3 py-2 hover:bg-slate-50"><span class="font-medium">{{ $n->location->name }}</span>@if ($n->is_new) <span class="ml-1 rounded bg-sky-100 px-1 text-[10px] font-semibold text-sky-800">Baru</span>@endif @if ($n->status === 'Ditolak') <span class="ml-1 rounded bg-orange-100 px-1 text-[10px] font-semibold text-orange-800">Perlu revisi</span>@endif
+                    <a href="{{ route('pm.index', ['mine' => 1]) }}" class="block border-b border-slate-50 px-3 py-2 hover:bg-slate-50"><span class="font-medium">{{ $n->location->name }}</span>@if ($n->is_new) <span class="ml-1 rounded bg-sky-100 px-1 text-[10px] font-semibold text-sky-800">Baru</span>@endif
                         <br><span class="{{ $n->planned_date->lt(today()) ? 'text-red-600' : 'text-slate-500' }}">{{ $n->planned_date->format('d/m/Y') }}{{ $n->planned_date->lt(today()) ? ' · terlambat' : '' }}</span></a>
                 @empty
                     <p class="px-3 py-3 text-slate-500">Tidak ada jadwal PM yang perlu perhatian.</p>
@@ -110,6 +112,7 @@
                 <span class="flex h-6 w-6 items-center justify-center rounded-full bg-sky-500 text-[11px] font-bold text-white">{{ $initials }}</span>
                 <span class="hidden text-xs font-medium text-slate-100 md:inline">{{ $u->name }}</span>
             </a>
+            <span class="h-2 w-2 rounded-full bg-emerald-400" title="{{ $u->roleLabel() }} online"></span>
             <form method="POST" action="{{ route('logout') }}">@csrf
                 <button title="Keluar" aria-label="Keluar" class="rounded p-1.5 text-slate-300 transition hover:bg-navy-900 hover:text-white"><i data-lucide="log-out" class="h-4 w-4"></i></button>
             </form>
@@ -128,7 +131,14 @@
             <p class="px-4 pb-1 pt-3 text-[10px] font-bold uppercase tracking-widest text-slate-500" :class="{ 'lg:hidden': mini }">{{ $title }}</p>
             <div class="hidden border-t border-white/10 pb-1 pt-1" :class="{ 'lg:block': mini }"></div>
             @foreach ($items as [$label, $icon, $href, $pattern, $badge, $bc])
-                @php $on = request()->routeIs(...(array) $pattern); @endphp
+                @php
+                    $on = request()->routeIs(...(array) $pattern);
+                    if (in_array($pattern, ['pmr.harian', 'pmr.bulanan'], true)) {
+                        $ty = substr($pattern, 4); $rp = request()->route(); $rr = $rp?->parameter('report');
+                        $curType = $rp?->parameter('type') ?? ($rr instanceof \App\Models\PmReport ? $rr->type : (request()->routeIs('pmr.recap') ? 'harian' : null));
+                        $on = request()->routeIs('pmr.*') && $curType === $ty;
+                    }
+                @endphp
                 <a href="{{ $href }}" title="{{ $label }}" @if ($on) aria-current="page" @endif class="nav-link {{ $on ? 'nav-link-active' : '' }}" :class="{ 'lg:justify-center lg:px-0': mini }">
                     <i data-lucide="{{ $icon }}" class="h-4 w-4 shrink-0 {{ $on ? 'text-[#00A65A]' : '' }}"></i>
                     <span class="min-w-0 flex-1 truncate" :class="{ 'lg:hidden': mini }">{{ $label }}</span>
@@ -139,7 +149,7 @@
     </nav>
     <div class="shrink-0 border-t border-white/10 p-3 text-[11px] text-slate-400" :class="{ 'lg:hidden': mini }">
         <p class="truncate font-semibold text-slate-200">{{ $u->roleLabel() }}</p>
-        @if ($u->region)<p class="mt-0.5 truncate text-xs text-slate-300">{{ $u->region->name }}</p>@endif
+        <p class="mt-0.5 flex items-center gap-1 truncate text-[10px] text-emerald-400"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span> Online{{ $u->region ? ' • '.$u->region->name : '' }}</p>
     </div>
 </aside>
 
@@ -166,11 +176,13 @@
                 <i data-lucide="triangle-alert" class="mt-0.5 h-4 w-4 shrink-0"></i><span>{{ session('warning') }}</span>
             </div>
         @endif
-        @unless ((request()->routeIs('users.*') && old('_ui_form') === 'user') || (request()->routeIs('master.*') && old('_ui_form') === 'master') || (request()->routeIs('employees.*') && old('nrp') !== null) || (request()->routeIs('transactions.*') && old('type') !== null))
-            <x-form-errors />
-        @endunless
+        @if ($errors->any())
+            <div class="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
+                <ul class="list-inside list-disc space-y-0.5">@foreach ($errors->all() as $err)<li>{{ $err }}</li>@endforeach</ul>
+            </div>
+        @endif
         @if ($pmPopup ?? false)
-        <div data-ui-dialog role="dialog" aria-modal="true" tabindex="-1" x-show="pmModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="pmModal = false">
+        <div x-show="pmModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" @mousedown.self="pmModal = false">
             <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
                 <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-sky-100 text-sky-700"><i data-lucide="calendar-clock" class="h-5 w-5"></i></div>
                 <h2 class="text-lg font-semibold text-navy-900">Anda mendapat jadwal PM</h2>
@@ -179,8 +191,8 @@
                     @foreach ($pmNotif->where('is_new', true) as $n)<li class="flex items-center justify-between gap-2 px-3 py-2"><span class="font-medium">{{ $n->location->name }}</span><span class="shrink-0 text-slate-600">{{ $n->planned_date->format('d/m/Y') }}</span></li>@endforeach
                 </ul>
                 <div class="mt-5 flex justify-end gap-2">
-                    <button type="button" @click="pmModal = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-lucide="x" class="ui-action-icon" aria-hidden="true"></i>Nanti</button>
-                    <a href="{{ route('pm.index', ['mine' => 1]) }}" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900"><i data-lucide="calendar-clock" class="ui-action-icon" aria-hidden="true"></i>Lihat jadwal</a>
+                    <button type="button" @click="pmModal = false" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Nanti</button>
+                    <a href="{{ route('pm.index', ['mine' => 1]) }}" class="rounded-lg bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-900">Lihat jadwal</a>
                 </div>
             </div>
         </div>

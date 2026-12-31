@@ -4,7 +4,6 @@ use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AssetController;
 use App\Http\Controllers\AssetPhotoController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\InitialSetupController;
 use App\Http\Controllers\ChecklistController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
@@ -14,13 +13,12 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\PmController;
+use App\Http\Controllers\PmReportController;
+use App\Http\Controllers\PmTemplateController;
 use App\Http\Controllers\ServiceTypeController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\WorkInstructionController;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/setup', [InitialSetupController::class, 'show'])->name('setup');
-Route::post('/setup', [InitialSetupController::class, 'store'])->middleware('throttle:5,1')->name('setup.store');
 
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
@@ -86,14 +84,41 @@ Route::middleware('auth')->group(function () {
             Route::put('/{pm}', [PmController::class, 'update'])->name('update');
             Route::delete('/{pm}', [PmController::class, 'destroy'])->name('destroy');
             Route::post('/{pm}/batal', [PmController::class, 'cancel'])->name('cancel');
-            Route::post('/{pm}/setujui', [PmController::class, 'approve'])->name('approve');
-            Route::post('/{pm}/tolak', [PmController::class, 'reject'])->name('reject');
             Route::put('/kuota/{location}', [PmController::class, 'interval'])->name('interval');
         });
         Route::get('/{pm}/laporan', [PmController::class, 'report'])->name('report');
-        Route::post('/{pm}/jadwal-ulang', [PmController::class, 'reschedule'])->name('reschedule');
-        Route::post('/{pm}/pending', [PmController::class, 'pending'])->name('pending');
-        Route::post('/{pm}/realisasi', [PmController::class, 'complete'])->name('complete');
+    });
+
+    // PM Harian & PM Bulanan: form + dokumentasi foto, diisi Admin (EOS); Super Admin melihat, mencetak, dan membuka kembali.
+    // Template PM: hanya Super Admin.
+    Route::prefix('pm-template')->name('pmt.')->middleware('role:super_admin')->where(['template' => '[0-9]+'])->group(function () {
+        Route::get('/', [PmTemplateController::class, 'index'])->name('index');
+        Route::get('/buat', [PmTemplateController::class, 'create'])->name('create');
+        Route::match(['post', 'put'], '/pratinjau', [PmTemplateController::class, 'previewDraft'])->name('preview.draft');
+        Route::post('/', [PmTemplateController::class, 'store'])->name('store');
+        Route::get('/{template}/ubah', [PmTemplateController::class, 'edit'])->name('edit');
+        Route::put('/{template}', [PmTemplateController::class, 'update'])->name('update');
+        Route::post('/{template}/tampil', [PmTemplateController::class, 'toggle'])->name('toggle');
+        Route::post('/{template}/duplikat', [PmTemplateController::class, 'duplicate'])->name('duplicate');
+        Route::get('/{template}/pratinjau', [PmTemplateController::class, 'preview'])->name('preview');
+        Route::delete('/{template}', [PmTemplateController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('pm-laporan')->name('pmr.')->where(['report' => '[0-9]+', 'type' => 'harian|bulanan', 'slot' => '[a-z0-9_]+'])->group(function () {
+        Route::get('/rekap-harian', [PmReportController::class, 'recap'])->name('recap');
+        Route::get('/laporan/{report}', [PmReportController::class, 'edit'])->name('edit');
+        Route::put('/laporan/{report}', [PmReportController::class, 'update'])->name('update');
+        Route::post('/laporan/{report}/final', [PmReportController::class, 'finalize'])->name('finalize');
+        Route::post('/laporan/{report}/buka-kembali', [PmReportController::class, 'reopen'])->middleware('role:super_admin')->name('reopen');
+        Route::delete('/laporan/{report}', [PmReportController::class, 'destroy'])->name('destroy');
+        Route::get('/laporan/{report}/cetak', [PmReportController::class, 'print'])->name('print');
+        Route::get('/laporan/{report}/pdf', [PmReportController::class, 'pdf'])->name('pdf');
+        Route::post('/laporan/{report}/foto', [PmReportController::class, 'photoStore'])->name('photo.store');
+        Route::delete('/laporan/{report}/foto', [PmReportController::class, 'photoDestroy'])->name('photo.destroy');
+        Route::get('/laporan/{report}/foto/{slot}', [PmReportController::class, 'photoShow'])->name('photo.show');
+        Route::get('/{type}', [PmReportController::class, 'index'])->name('index');
+        Route::get('/{type}/buat', [PmReportController::class, 'create'])->name('create');
+        Route::post('/{type}', [PmReportController::class, 'store'])->name('store');
     });
 
     // Data Survei: semua user melihat dan mengunduh; input hanya di lokasi yang dikelola, ubah/hapus hanya milik sendiri (Super Admin semua).
